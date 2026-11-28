@@ -4,9 +4,11 @@ import Link from 'next/link';
 import Head from 'next/head';
 import { getMovies, getMovieById } from '../../lib/supabase';
 import CinematicBackground from '../../components/CinematicBackground';
-import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2 } from 'lucide-react';
+import VideoPlayer from '../../components/VideoPlayer';
+import { isEmbedConfigured, isSeriesType, resolveImdbId } from '../../lib/embed';
+import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
 
-export default function MovieDetail({ movie }) {
+export default function MovieDetail({ movie, imdbId }) {
   
 
   if (!movie) return (
@@ -472,6 +474,22 @@ export default function MovieDetail({ movie }) {
 </motion.div>
           </div>
           </div>
+
+          {/* ── WATCH NOW (in-built player, IMDb id se embed) ── */}
+          {imdbId && isEmbedConfigured(isSeriesType(movie.type)) && (
+            <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }} className="mt-10">
+              <div className="section-tag mb-3 flex items-center gap-2">
+                <Play size={11} /> Watch Now
+              </div>
+              <VideoPlayer
+                movieId={movie.id}
+                title={movie.title}
+                posterUrl={movie.poster_url}
+                imdbId={imdbId}
+                isSeries={isSeriesType(movie.type)}
+              />
+            </motion.div>
+          )}
           </div>
           </div>
   );
@@ -487,6 +505,8 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const movie = await getMovieById(params.id);
-    return { props:{movie}, revalidate:60 };
+    // imdb_id DB se, nahi mila to (OMDB_API_KEY set ho to) title+year se resolve
+    const imdbId = (await resolveImdbId(movie)) || null;
+    return { props:{ movie, imdbId }, revalidate:60 };
   } catch { return { notFound:true }; }
 }
