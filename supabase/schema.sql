@@ -17,6 +17,7 @@ create table if not exists movies (
   rating      text,
   poster_url  text,
   overview    text,
+  imdb_id     text check (imdb_id is null or imdb_id ~ '^tt[0-9]{6,10}$'),  -- player ke liye
   links       jsonb default '[]'::jsonb,   -- [{label, url, color}]
   featured    boolean default false,
   created_at  timestamptz default now()

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { addMovie } from '../lib/supabase';
 import CinematicBackground from '../components/CinematicBackground';
+import { isValidImdbId } from '../lib/embed';
 import { Film, Plus, Trash2, Save, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 // ─────────────── SECURITY HELPERS ───────────────
@@ -50,7 +51,7 @@ const PLATFORMS = [
   { name: 'Custom',       color: '#c9a84c' },
 ];
 
-const EMPTY = { title:'', year:'', type:'Movie', language:'', genre:'', rating:'', poster_url:'', overview:'', uploaded_by:'', featured:false, trailer_url:'', instruction:'' };
+const EMPTY = { title:'', year:'', type:'Movie', language:'', genre:'', rating:'', poster_url:'', overview:'', uploaded_by:'', featured:false, trailer_url:'', instruction:'', imdb_id:'' };
 
 export default function Submit() {
   const [form,    setForm]    = useState(EMPTY);
@@ -105,6 +106,7 @@ export default function Submit() {
       if (d.Response === 'False') return;
 
       setForm(f => ({ ...f,
+        imdb_id:   isValidImdbId(d.imdbID || item.imdbID) ? (d.imdbID || item.imdbID) : '',
         title:     d.Title || item.Title || '',
         year:      d.Year?.slice(0, 4) || '',
         poster_url: d.Poster && d.Poster !== 'N/A' ? d.Poster : '',
@@ -147,6 +149,7 @@ export default function Submit() {
       overview:    sanitize(form.overview, 2000),
       instruction: sanitize(form.instruction, 1000),
       uploaded_by: sanitize(form.uploaded_by, 50),
+      imdb_id:     isValidImdbId(form.imdb_id) ? form.imdb_id.trim() : null,
       links:       cleanLinks(links, true),
       watch_links: cleanLinks(watchLinks, false),
     });
@@ -431,6 +434,13 @@ export default function Submit() {
                           maxLength={4}
                           placeholder="e.g. 7.5" />
                       </div>
+                    </div>,
+                    <div key="imdb">
+                      <label className="block text-[9px] tracking-widest uppercase mb-1" style={{ color:'#5a7a9a' }}>IMDb ID (player ke liye)</label>
+                      <input className="input-dark w-full px-2.5 py-1.5 rounded-lg text-xs"
+                        value={form.imdb_id} onChange={e => set('imdb_id', e.target.value)}
+                        maxLength={12}
+                        placeholder="tt1234567" />
                     </div>,
                     <div key="poster">
                       <label className="block text-[9px] tracking-widest uppercase mb-1" style={{ color:'#5a7a9a' }}>Poster Image URL</label>
