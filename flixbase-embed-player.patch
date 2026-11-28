@@ -1,0 +1,430 @@
+From 3d189ea0933eb5410f1f198a965e8ae4d7d7686f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 28 Nov 2026 13:52:38 +0530
+Subject: [PATCH] Add in-built embed player driven by IMDb id
+
+- lib/embed.js: configurable movie/TV embed URL templates via env, IMDb id validation, optional OMDb fallback
+- components/VideoPlayer.jsx: click-to-load iframe player with season/episode controls
+- movies/[id].jsx: Watch Now section
+- submit.jsx + supabase: store imdb_id (migration included)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Q47KaUvYHUSBHDh5fMYBSC
+---
+ .env.local.example                      |  14 ++
+ components/VideoPlayer.jsx              | 163 ++++++++++++++++++++++++
+ lib/embed.js                            |  75 +++++++++++
+ pages/movies/[id].jsx                   |  26 +++-
+ pages/submit.jsx                        |  12 +-
+ supabase/migrations/001_add_imdb_id.sql |  11 ++
+ supabase/schema.sql                     |   1 +
+ 7 files changed, 298 insertions(+), 4 deletions(-)
+ create mode 100644 .env.local.example
+ create mode 100644 components/VideoPlayer.jsx
+ create mode 100644 lib/embed.js
+ create mode 100644 supabase/migrations/001_add_imdb_id.sql
+
+diff --git a/.env.local.example b/.env.local.example
+new file mode 100644
+index 0000000..863d3ab
+--- /dev/null
++++ b/.env.local.example
+@@ -0,0 +1,14 @@
++# ── Supabase ──
++NEXT_PUBLIC_SUPABASE_URL=
++NEXT_PUBLIC_SUPABASE_ANON_KEY=
++
++# ── In-built player (IMDb id se embed) ──
++# Placeholders: {id} = IMDb id (tt1234567), {season}, {ep}. Sirf https allowed.
++NEXT_PUBLIC_EMBED_MOVIE_URL=https://example.com/embed/movie/{id}
++NEXT_PUBLIC_EMBED_TV_URL=https://example.mov/embed/tv/{id}/{season}/{ep}
++
++# false karo agar provider iframe sandbox me play nahi karta (default: sandbox ON)
++# NEXT_PUBLIC_EMBED_SANDBOX=false
++
++# Optional: DB me imdb_id na ho to title+year se OMDb se resolve (server-side only)
++# OMDB_API_KEY=
+diff --git a/components/VideoPlayer.jsx b/components/VideoPlayer.jsx
+new file mode 100644
+index 0000000..44e592e
+--- /dev/null
++++ b/components/VideoPlayer.jsx
+@@ -0,0 +1,163 @@
++import { useState, useEffect, useMemo } from 'react';
++import { motion } from 'framer-motion';
++import { Play, ChevronLeft, ChevronRight, RotateCw, Maximize2 } from 'lucide-react';
++import { getEmbedUrl } from '../lib/embed';
++
++// iframe sandbox: popups / top-navigation redirects block karta hai.
++// Agar tumhara provider sandbox me play nahi karta to .env.local me
++// NEXT_PUBLIC_EMBED_SANDBOX=false kar do.
++const USE_SANDBOX = process.env.NEXT_PUBLIC_EMBED_SANDBOX !== 'false';
++const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-presentation';
++
++const storageKey = (id) => `flixbase:progress:${id}`;
++
++const clamp = (n) => {
++  const v = parseInt(n, 10);
++  return Number.isFinite(v) ? Math.min(Math.max(v, 1), 999) : 1;
++};
++
++export default function VideoPlayer({ movieId, title, posterUrl, imdbId, isSeries = false }) {
++  const [playing, setPlaying] = useState(false);
++  const [loaded, setLoaded] = useState(false);
++  const [season, setSeason] = useState(1);
++  const [episode, setEpisode] = useState(1);
++  const [reloadKey, setReloadKey] = useState(0);
++
++  // Last dekha hua season/episode wapas load karo
++  useEffect(() => {
++    if (!isSeries) return;
++    try {
++      const saved = JSON.parse(localStorage.getItem(storageKey(movieId)) || 'null');
++      if (saved) {
++        setSeason(clamp(saved.season));
++        setEpisode(clamp(saved.episode));
++      }
++    } catch {}
++  }, [movieId, isSeries]);
++
++  useEffect(() => {
++    if (!isSeries) return;
++    try {
++      localStorage.setItem(storageKey(movieId), JSON.stringify({ season, episode }));
++    } catch {}
++  }, [movieId, isSeries, season, episode]);
++
++  const src = useMemo(
++    () => getEmbedUrl({ imdbId, isSeries, season, episode }),
++    [imdbId, isSeries, season, episode]
++  );
++
++  if (!src) return null;
++
++  const start = () => { setLoaded(false); setPlaying(true); };
++  const changeEp = (s, e) => { setSeason(clamp(s)); setEpisode(clamp(e)); setLoaded(false); };
++
++  const fullscreen = () => {
++    const el = document.getElementById(`player-${movieId}`);
++    if (el?.requestFullscreen) el.requestFullscreen().catch(() => {});
++  };
++
++  const stepBtn = 'w-8 h-8 rounded-lg flex items-center justify-center transition-colors';
++  const stepStyle = { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.09)', color:'#b8b4a8' };
++
++  return (
++    <div>
++      {/* Series controls */}
++      {isSeries && (
++        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mb-3">
++          {[
++            ['Season', season, (v) => changeEp(v, episode)],
++            ['Episode', episode, (v) => changeEp(season, v)],
++          ].map(([label, value, onChange]) => (
++            <div key={label} className="flex items-center gap-2">
++              <span className="text-[10px] uppercase tracking-wider" style={{ color:'#6a6a5a' }}>{label}</span>
++              <button type="button" aria-label={`Previous ${label}`} className={stepBtn} style={stepStyle}
++                onClick={() => onChange(value - 1)} disabled={value <= 1}>
++                <ChevronLeft size={14} />
++              </button>
++              <input
++                type="number" min={1} max={999} value={value}
++                onChange={(e) => onChange(e.target.value)}
++                className="input-dark w-14 px-2 py-1.5 rounded-lg text-sm text-center"
++                aria-label={label}
++              />
++              <button type="button" aria-label={`Next ${label}`} className={stepBtn} style={stepStyle}
++                onClick={() => onChange(value + 1)}>
++                <ChevronRight size={14} />
++              </button>
++            </div>
++          ))}
++          <button type="button" onClick={() => changeEp(season, episode + 1)}
++            className="text-xs px-3 py-1.5 rounded-lg"
++            style={{ background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.25)', color:'#e8c87a' }}>
++            Next Episode →
++          </button>
++        </div>
++      )}
++
++      {/* Player frame */}
++      <div id={`player-${movieId}`}
++        className="relative w-full overflow-hidden rounded-2xl"
++        style={{ aspectRatio:'16 / 9', background:'#05050c', border:'1px solid rgba(201,168,76,0.18)', boxShadow:'0 20px 60px rgba(0,0,0,0.6)' }}>
++
++        {!playing ? (
++          <button type="button" onClick={start} aria-label={`Play ${title}`}
++            className="absolute inset-0 w-full h-full flex items-center justify-center group cursor-pointer">
++            {posterUrl && (
++              <div className="absolute inset-0"
++                style={{ backgroundImage:`url(${posterUrl})`, backgroundSize:'cover', backgroundPosition:'center',
++                  filter:'blur(18px) brightness(0.35)', transform:'scale(1.1)' }} />
++            )}
++            <motion.div whileHover={{ scale:1.08 }} whileTap={{ scale:0.95 }}
++              className="relative z-10 w-20 h-20 rounded-full flex items-center justify-center"
++              style={{ background:'rgba(201,168,76,0.15)', border:'1.5px solid rgba(201,168,76,0.6)', boxShadow:'0 0 40px rgba(201,168,76,0.25)' }}>
++              <Play size={30} fill="#e8c87a" style={{ color:'#e8c87a', marginLeft:3 }} />
++            </motion.div>
++            <span className="absolute bottom-4 left-0 right-0 text-center text-xs z-10" style={{ color:'#b8b4a8' }}>
++              {isSeries ? `Play S${season} · E${episode}` : 'Click to play'}
++            </span>
++          </button>
++        ) : (
++          <>
++            {!loaded && (
++              <div className="absolute inset-0 flex items-center justify-center text-xs" style={{ color:'#6a6a5a' }}>
++                <motion.span animate={{ opacity:[0.3,1,0.3] }} transition={{ repeat:Infinity, duration:1.4 }}>
++                  Loading player…
++                </motion.span>
++              </div>
++            )}
++            <iframe
++              key={`${src}-${reloadKey}`}
++              src={src}
++              title={`${title} player`}
++              className="absolute inset-0 w-full h-full"
++              style={{ border:0 }}
++              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
++              allowFullScreen
++              referrerPolicy="origin"
++              {...(USE_SANDBOX ? { sandbox: SANDBOX } : {})}
++              onLoad={() => setLoaded(true)}
++            />
++          </>
++        )}
++      </div>
++
++      {/* Toolbar */}
++      {playing && (
++        <div className="flex items-center gap-2 mt-3">
++          <button type="button" onClick={() => { setLoaded(false); setReloadKey((k) => k + 1); }}
++            className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={stepStyle}>
++            <RotateCw size={12} /> Reload
++          </button>
++          <button type="button" onClick={fullscreen}
++            className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg" style={stepStyle}>
++            <Maximize2 size={12} /> Fullscreen
++          </button>
++          <span className="text-[10px] ml-auto" style={{ color:'#4a4a3a' }}>
++            Player kaam na kare to Reload dabao
++          </span>
++        </div>
++      )}
++    </div>
++  );
++}
+diff --git a/lib/embed.js b/lib/embed.js
+new file mode 100644
+index 0000000..34017db
+--- /dev/null
++++ b/lib/embed.js
+@@ -0,0 +1,75 @@
++// ─────────────────────────────────────────────────────────────
++//  Embed URL helper
++//  Provider ka URL code me hardcode nahi hai — .env.local me set hota hai:
++//
++//    NEXT_PUBLIC_EMBED_MOVIE_URL=https://example.com/embed/movie/{id}
++//    NEXT_PUBLIC_EMBED_TV_URL=https://example.mov/embed/tv/{id}/{season}/{ep}
++//
++//  Placeholders: {id} = IMDb id (tt1234567), {season}, {ep}
++// ─────────────────────────────────────────────────────────────
++
++export const IMDB_RE = /^tt\d{6,10}$/;
++
++export const isValidImdbId = (v) => IMDB_RE.test((v ?? '').toString().trim());
++
++// NEXT_PUBLIC_* ko literally access karna zaroori hai warna build me inline nahi hota
++const TEMPLATES = {
++  movie: process.env.NEXT_PUBLIC_EMBED_MOVIE_URL || '',
++  tv: process.env.NEXT_PUBLIC_EMBED_TV_URL || '',
++};
++
++// Sirf https template allow (javascript:, http: etc. block)
++const isSafeTemplate = (tpl) => {
++  if (!tpl) return false;
++  try {
++    return new URL(tpl.replace(/\{(id|season|ep)\}/g, '1')).protocol === 'https:';
++  } catch {
++    return false;
++  }
++};
++
++export const isEmbedConfigured = (isSeries) =>
++  isSafeTemplate(isSeries ? TEMPLATES.tv : TEMPLATES.movie);
++
++const clampNum = (n) => {
++  const v = parseInt(n, 10);
++  return Number.isFinite(v) ? Math.min(Math.max(v, 1), 999) : 1;
++};
++
++// Series / Anime => TV template, baaki sab => movie template
++export const isSeriesType = (type) => type === 'Series' || type === 'Anime';
++
++export function getEmbedUrl({ imdbId, isSeries = false, season = 1, episode = 1 }) {
++  if (!isValidImdbId(imdbId)) return null;
++  const tpl = isSeries ? TEMPLATES.tv : TEMPLATES.movie;
++  if (!isSafeTemplate(tpl)) return null;
++
++  return tpl
++    .replace(/\{id\}/g, encodeURIComponent(imdbId.trim()))
++    .replace(/\{season\}/g, clampNum(season))
++    .replace(/\{ep\}/g, clampNum(episode));
++}
++
++// DB me imdb_id nahi hai to OMDb se title+year se dhoondho (server-side, getStaticProps me).
++// OMDB_API_KEY env set ho tabhi chalega. Title-match hai, isliye galat match ho sakta hai —
++// best hai ki imdb_id column DB me bhar do.
++export async function resolveImdbId(movie) {
++  if (movie?.imdb_id && isValidImdbId(movie.imdb_id)) return movie.imdb_id.trim();
++
++  const key = process.env.OMDB_API_KEY;
++  if (!key || !movie?.title) return null;
++
++  try {
++    const url = new URL('https://www.omdbapi.com/');
++    url.searchParams.set('apikey', key);
++    url.searchParams.set('t', movie.title);
++    if (movie.year) url.searchParams.set('y', String(movie.year).slice(0, 4));
++    url.searchParams.set('type', isSeriesType(movie.type) ? 'series' : 'movie');
++
++    const res = await fetch(url.toString());
++    const data = await res.json();
++    return data?.imdbID && isValidImdbId(data.imdbID) ? data.imdbID : null;
++  } catch {
++    return null;
++  }
++}
+diff --git a/pages/movies/[id].jsx b/pages/movies/[id].jsx
+index a6046db..fe6f095 100644
+--- a/pages/movies/[id].jsx
++++ b/pages/movies/[id].jsx
+@@ -4,9 +4,11 @@ import Link from 'next/link';
+ import Head from 'next/head';
+ import { getMovies, getMovieById } from '../../lib/supabase';
+ import CinematicBackground from '../../components/CinematicBackground';
+-import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2 } from 'lucide-react';
++import VideoPlayer from '../../components/VideoPlayer';
++import { isEmbedConfigured, isSeriesType, resolveImdbId } from '../../lib/embed';
++import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
+ 
+-export default function MovieDetail({ movie }) {
++export default function MovieDetail({ movie, imdbId }) {
+   
+ 
+   if (!movie) return (
+@@ -472,6 +474,22 @@ export default function MovieDetail({ movie }) {
+ </motion.div>
+           </div>
+           </div>
++
++          {/* ── WATCH NOW (in-built player, IMDb id se embed) ── */}
++          {imdbId && isEmbedConfigured(isSeriesType(movie.type)) && (
++            <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }} className="mt-10">
++              <div className="section-tag mb-3 flex items-center gap-2">
++                <Play size={11} /> Watch Now
++              </div>
++              <VideoPlayer
++                movieId={movie.id}
++                title={movie.title}
++                posterUrl={movie.poster_url}
++                imdbId={imdbId}
++                isSeries={isSeriesType(movie.type)}
++              />
++            </motion.div>
++          )}
+           </div>
+           </div>
+   );
+@@ -487,6 +505,8 @@ export async function getStaticPaths() {
+ export async function getStaticProps({ params }) {
+   try {
+     const movie = await getMovieById(params.id);
+-    return { props:{movie}, revalidate:60 };
++    // imdb_id DB se, nahi mila to (OMDB_API_KEY set ho to) title+year se resolve
++    const imdbId = (await resolveImdbId(movie)) || null;
++    return { props:{ movie, imdbId }, revalidate:60 };
+   } catch { return { notFound:true }; }
+ }
+diff --git a/pages/submit.jsx b/pages/submit.jsx
+index a1ed4f9..3706f24 100644
+--- a/pages/submit.jsx
++++ b/pages/submit.jsx
+@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
+ import Link from 'next/link';
+ import { addMovie } from '../lib/supabase';
+ import CinematicBackground from '../components/CinematicBackground';
++import { isValidImdbId } from '../lib/embed';
+ import { Film, Plus, Trash2, Save, ArrowLeft, CheckCircle2 } from 'lucide-react';
+ 
+ // ─────────────── SECURITY HELPERS ───────────────
+@@ -50,7 +51,7 @@ const PLATFORMS = [
+   { name: 'Custom',       color: '#c9a84c' },
+ ];
+ 
+-const EMPTY = { title:'', year:'', type:'Movie', language:'', genre:'', rating:'', poster_url:'', overview:'', uploaded_by:'', featured:false, trailer_url:'', instruction:'' };
++const EMPTY = { title:'', year:'', type:'Movie', language:'', genre:'', rating:'', poster_url:'', overview:'', uploaded_by:'', featured:false, trailer_url:'', instruction:'', imdb_id:'' };
+ 
+ export default function Submit() {
+   const [form,    setForm]    = useState(EMPTY);
+@@ -105,6 +106,7 @@ export default function Submit() {
+       if (d.Response === 'False') return;
+ 
+       setForm(f => ({ ...f,
++        imdb_id:   isValidImdbId(d.imdbID || item.imdbID) ? (d.imdbID || item.imdbID) : '',
+         title:     d.Title || item.Title || '',
+         year:      d.Year?.slice(0, 4) || '',
+         poster_url: d.Poster && d.Poster !== 'N/A' ? d.Poster : '',
+@@ -147,6 +149,7 @@ export default function Submit() {
+       overview:    sanitize(form.overview, 2000),
+       instruction: sanitize(form.instruction, 1000),
+       uploaded_by: sanitize(form.uploaded_by, 50),
++      imdb_id:     isValidImdbId(form.imdb_id) ? form.imdb_id.trim() : null,
+       links:       cleanLinks(links, true),
+       watch_links: cleanLinks(watchLinks, false),
+     });
+@@ -432,6 +435,13 @@ export default function Submit() {
+                           placeholder="e.g. 7.5" />
+                       </div>
+                     </div>,
++                    <div key="imdb">
++                      <label className="block text-[9px] tracking-widest uppercase mb-1" style={{ color:'#5a7a9a' }}>IMDb ID (player ke liye)</label>
++                      <input className="input-dark w-full px-2.5 py-1.5 rounded-lg text-xs"
++                        value={form.imdb_id} onChange={e => set('imdb_id', e.target.value)}
++                        maxLength={12}
++                        placeholder="tt1234567" />
++                    </div>,
+                     <div key="poster">
+                       <label className="block text-[9px] tracking-widest uppercase mb-1" style={{ color:'#5a7a9a' }}>Poster Image URL</label>
+                       <input className="input-dark w-full px-2.5 py-1.5 rounded-lg text-xs"
+diff --git a/supabase/migrations/001_add_imdb_id.sql b/supabase/migrations/001_add_imdb_id.sql
+new file mode 100644
+index 0000000..89722f7
+--- /dev/null
++++ b/supabase/migrations/001_add_imdb_id.sql
+@@ -0,0 +1,11 @@
++-- Player ke liye IMDb id (e.g. tt1375666). Supabase SQL Editor me run karo.
++alter table movies add column if not exists imdb_id text;
++
++alter table movies drop constraint if exists movies_imdb_id_format;
++alter table movies add constraint movies_imdb_id_format
++  check (imdb_id is null or imdb_id ~ '^tt[0-9]{6,10}$');
++
++create index if not exists movies_imdb_id_idx on movies (imdb_id);
++
++-- Existing movie me manually bharne ka example:
++-- update movies set imdb_id = 'tt1375666' where title = 'Inception';
+diff --git a/supabase/schema.sql b/supabase/schema.sql
+index 7f3534a..9b51b65 100644
+--- a/supabase/schema.sql
++++ b/supabase/schema.sql
+@@ -17,6 +17,7 @@ create table if not exists movies (
+   rating      text,
+   poster_url  text,
+   overview    text,
++  imdb_id     text check (imdb_id is null or imdb_id ~ '^tt[0-9]{6,10}$'),  -- player ke liye
+   links       jsonb default '[]'::jsonb,   -- [{label, url, color}]
+   featured    boolean default false,
+   created_at  timestamptz default now()
+-- 
+2.43.0
+
