@@ -104,7 +104,6 @@ flixbase/
 │   ├── submit.jsx                ← Public add movie page
 │   ├── collection.jsx            ← My saved collection
 │   ├── requests.jsx              ← Community movie requests
-│   ├── admin.jsx                 ← Admin panel
 │   ├── movies/[id].jsx           ← Movie detail page
 │   ├── _app.jsx                  ← Global layout + page transitions
 │   └── _document.jsx             ← SEO, fonts, favicon
