@@ -12,6 +12,7 @@ const LOAD_MS = parseInt(process.env.NEXT_PUBLIC_EMBED_LOAD_TIMEOUT, 10) || 1500
 
 const PREFS_KEY = 'flixbase:player:prefs';
 const progressKey = (id) => `flixbase:progress:${id}`;
+const watchedKey = (id) => `flixbase:watched:${id}`;
 
 const readPrefs = () => {
   try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {}; } catch { return {}; }
@@ -31,9 +32,9 @@ async function probe(url) {
   const timer = setTimeout(() => ctrl.abort(), PROBE_MS);
   try {
     await fetch(url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: ctrl.signal });
-    return true;
+    return Math.max(1, Math.round(performance.now() - t0));
   } catch {
-    return false;
+    return null;
   } finally {
     clearTimeout(timer);
   }
@@ -118,6 +119,10 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
 
   const [season, setSeason] = useState(1);
   const [episode, setEpisode] = useState(1);
+  const [epCount, setEpCount] = useState(24);
+  const [epOpen, setEpOpen] = useState(true);
+  const [watched, setWatched] = useState([]);
+  const [resumed, setResumed] = useState(false);
 
   const [lang, setLang] = useState('hi');
   const [autoplay, setAutoplay] = useState(true);
@@ -133,6 +138,9 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
   const phaseRef = useRef('idle');
   const activeRef = useRef(0);
   const optsRef = useRef({});
+  const msRef = useRef({});
+  const logId = useRef(0);
+  const actionsRef = useRef({});
 
   phaseRef.current = phase;
   activeRef.current = active;
@@ -144,6 +152,7 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
     if (typeof p.lang === 'string') setLang(p.lang);
     if (typeof p.autoplay === 'boolean') setAutoplay(p.autoplay);
     if (typeof p.autoSwitch === 'boolean') setAutoSwitch(p.autoSwitch);
+    if (typeof p.ambient === 'boolean') setAmbient(p.ambient);
     const saved = servers.findIndex((s) => s.n === p.serverN);
     if (saved >= 0) setActive(saved);
     if (isSeries) {
@@ -157,8 +166,8 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
   }, [movieId, isSeries, servers]);
 
   useEffect(() => {
-    if (prefsReady) writePrefs({ lang, autoplay, autoSwitch });
-  }, [prefsReady, lang, autoplay, autoSwitch]);
+    if (prefsReady) writePrefs({ lang, autoplay, autoSwitch, ambient });
+  }, [prefsReady, lang, autoplay, autoSwitch, ambient]);
 
   useEffect(() => {
     if (!isSeries || !prefsReady) return;
@@ -166,10 +175,12 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
   }, [movieId, isSeries, prefsReady, season, episode]);
 
   // Load a server. `force` = the viewer picked it by hand: skip the reachability check and never jump away on a slow load.
+  // ── connect: probe, then load the iframe, then on failure move to the next server ──
   const connect = useCallback(async function connect(idx, tried = {}, force = false) {
     const o = optsRef.current;
     const run = ++runRef.current;
     clearTimeout(timerRef.current);
+    if (Object.keys(tried).length === 0) setLog([]);
     setActive(idx);
     setPhase('connecting');
     setFrameSrc(null);
@@ -180,6 +191,8 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
       if (run !== runRef.current) return;
       clearTimeout(timerRef.current);
       const t = { ...tried, [idx]: true };
+      setStatus((s) => ({ ...s, [idx]: { state: 'bad' } }));
+      addLog('err', `${name} ${reason}`);
       const list = optsRef.current.servers;
       let next = -1;
       if (optsRef.current.autoSwitch) {
@@ -190,6 +203,7 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
       }
       if (next >= 0) {
         setNotice(`${name} ${reason}. Switched to ${list[next].name}.`);
+        setNotice(`${name} is not responding. Switched to ${list[next].name}.`);
         connect(next, t, false);
       } else {
         setNotice('');
@@ -207,6 +221,7 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
       if (run !== runRef.current) return;
       if (!up) return fail('did not respond');
     }
+    addLog('info', `${name}: loading player`);
 
     setFrameSrc(url);
     setReloadKey((k) => k + 1);
@@ -225,6 +240,8 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
   const handleLoad = () => {
     if (phaseRef.current !== 'connecting') return;
     clearTimeout(timerRef.current);
+    const idx = activeRef.current;
+    const o = optsRef.current;
     setPhase('playing');
     writePrefs({ serverN: optsRef.current.servers[activeRef.current]?.n });
   };
