@@ -24,7 +24,7 @@
 
 ## ✨ What is FlixBase?
 
-FlixBase is a self-hosted, community-driven movie hub where anyone can add movies and web series, share download links, and request their favourite titles. No subscriptions, no ads, no login required — completely free.
+FlixBase is a self-hosted movie hub for discovering movies, web series and anime, with a built-in player and a personal collection. No subscriptions, no ads, no login required — completely free.
 
 <div align="center">
 
@@ -50,7 +50,6 @@ FlixBase is a self-hosted, community-driven movie hub where anyone can add movie
 | ⬇️ Download Links | Multiple download links per title with quality info (1080p, 4K, etc.) |
 | 📺 Anime Section | Dedicated anime category with filter |
 | ❤️ My Collection | Save favourites to browser — no login needed |
-| 📥 Request System | Users can request movies and upvote each other's requests |
 | 👤 Uploader Credit | Uploaded by name shown on movie page |
 | 🚀 Free Hosting | Deploy on Vercel for free |
 | 🗄️ Free Database | Powered by Supabase free tier |
@@ -92,7 +91,6 @@ flixbase/
 │   ├── MovieCard.jsx             ← 3D tilt card with heart save button
 │   ├── Navbar.jsx                ← Animated navbar with collection badge
 │   ├── SearchBar.jsx             ← Animated search input
-│   ├── AddMovieForm.jsx          ← Movie form with download link builder
 │   └── VideoPlayer.jsx           ← Built-in player: 4 servers, failover, episodes
 ├── hooks/
 │   └── useCollection.js          ← localStorage collection hook
@@ -101,9 +99,7 @@ flixbase/
 │   └── embed.js                  ← Server list, id placeholders and URL builder
 ├── pages/
 │   ├── index.jsx                 ← Home — hero, search, movie grid
-│   ├── submit.jsx                ← Public add movie page
 │   ├── collection.jsx            ← My saved collection
-│   ├── requests.jsx              ← Community movie requests
 │   ├── movies/[id].jsx           ← Movie detail page
 │   ├── _app.jsx                  ← Global layout + page transitions
 │   └── _document.jsx             ← SEO, fonts, favicon
@@ -302,21 +298,18 @@ Add `?playerdebug=1` to a movie page address and click the gear icon. The panel 
 |------|-----|-------------|
 | Home | `/` | Hero section, search bar, movie grid with filters |
 | Movie Detail | `/movies/[id]` | Built-in player, full info, poster, download links, uploader credit |
-| Add Movie | `/submit` | Public page — anyone can add a movie |
 | My Collection | `/collection` | Browser-saved favourites (no login needed) |
-| Requests | `/requests` | Submit and upvote movie requests |
-| Admin | `/admin` | Edit, delete movies and manage requests |
 
 ---
 
 ## 🎬 How to Add a Movie
 
-1. Go to `/submit` (or click **Add Movie** in the navbar)
-2. Enter your name so you get credited
-3. Fill in the title (only required field — everything else is optional)
-4. Add a poster image URL (right-click any poster image → Copy image address)
-5. Add download links with quality info like `1080p HD`, `Season 1 Ep 1-12`, `4K HDR`
-6. Click **Add to FlixBase Library**
+Titles are managed in your Supabase project. There is no public form on the site.
+
+1. Open **Supabase → Table Editor → `movies`** and click **Insert row**
+2. Fill in the title, year, type, poster URL and, for the player, `imdb_id` (for example `tt6921996`)
+3. Set `status` to `approved` so the title shows on the site
+4. The site refreshes within about a minute
 
 ---
 

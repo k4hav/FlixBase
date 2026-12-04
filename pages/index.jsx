@@ -6,7 +6,7 @@ import { getMovies } from '../lib/supabase';
 import CinematicBackground from '../components/CinematicBackground';
 import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
-import { Film, Inbox, ChevronLeft, ChevronRight, Download, Send } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Send } from 'lucide-react';
 
 
 function NoticeBoard() {
@@ -132,7 +132,7 @@ export default function Home({ movies: initial }) {
       <title>FlixBase: Free Movie Download Website | Watch Movies Online Free | Bollywood Hollywood Hindi</title>
        <meta name="description" content="FlixBase is the best free movie website to download and watch Bollywood, Hollywood, Hindi dubbed movies, web series and anime. Get 4K, 1080p, 720p free download links. No subscription needed." />
         <meta property="og:title" content="FlixBase — Discover movies, series & anime" />
-        <meta property="og:description" content="Discover movies, web series & anime. Find download links and request your favourites." />
+        <meta property="og:description" content="Discover movies, web series & anime. Find download links and build your collection." />
         <meta name="google-site-verification" content="4R4CtipfBA-100wi1HYBeuWjzYxL5I_hYzQlkjIh9q0" />
         <link rel="canonical" href="https://flix-base.vercel.app" />
       </Head>
@@ -176,7 +176,7 @@ export default function Home({ movies: initial }) {
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
               className="text-xs sm:text-sm font-light mb-5 leading-relaxed"
               style={{ color: '#8a8778', maxWidth: '440px', margin: '0.5rem auto 1.2rem' }}>
-              Your Cinematic Universe — Discover movies, series &amp; anime, find download links, and request your favourites — all in one place.
+              Your Cinematic Universe — Discover movies, series &amp; anime, find download links, and build your collection — all in one place.
             </motion.p>
 
             {/* Search */}
@@ -199,23 +199,6 @@ export default function Home({ movies: initial }) {
                   {t}{t === 'Anime' && <span className="ml-1" style={{ fontSize: '10px' }}>✦</span>}
                 </motion.button>
               ))}
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}
-              className="flex items-center justify-center gap-3 flex-wrap">
-              <Link href="/submit">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                  className="btn-primary flex items-center gap-2 px-5 py-2 rounded-xl text-xs">
-                  <Film size={13} /> Add a Movie
-                </motion.div>
-              </Link>
-              <Link href="/requests">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                  className="btn-ghost flex items-center gap-2 px-5 py-2 rounded-xl text-xs">
-                  <Inbox size={13} /> Request a Movie
-                </motion.div>
-              </Link>
             </motion.div>
 
             {/* Live Matches banner */}
@@ -310,19 +293,7 @@ export default function Home({ movies: initial }) {
                 <p className="text-sm mb-1" style={{ color: '#6a6a5a' }}>
                   &ldquo;<span style={{ color: '#b8b4a8' }}>{query}</span>&rdquo; isn&apos;t added yet.
                 </p>
-                <p className="text-xs mb-5" style={{ color: '#4a4a3a' }}>Request it or add it yourself!</p>
-                <div className="flex gap-3 justify-center flex-wrap">
-                  <Link href="/requests">
-                    <motion.div whileHover={{ scale: 1.03 }} className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs">
-                      <Inbox size={13} /> Request It
-                    </motion.div>
-                  </Link>
-                  <Link href="/submit">
-                    <motion.div whileHover={{ scale: 1.03 }} className="btn-ghost inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs">
-                      <Film size={13} /> Add It
-                    </motion.div>
-                  </Link>
-                </div>
+                <p className="text-xs" style={{ color: '#4a4a3a' }}>Try a different title or check the spelling.</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -399,12 +370,7 @@ export default function Home({ movies: initial }) {
           {/* Empty state */}
           {!loading && movies.length === 0 && (
             <div className="text-center py-16">
-              <p className="text-sm mb-4" style={{ color: '#6a6a5a' }}>No movies added yet.</p>
-              <Link href="/submit">
-                <motion.div whileHover={{ scale: 1.03 }} className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm">
-                  <Film size={14} /> Add First Movie
-                </motion.div>
-              </Link>
+              <p className="text-sm" style={{ color: '#6a6a5a' }}>No movies available yet. Check back soon.</p>
             </div>
           )}
         </section>
