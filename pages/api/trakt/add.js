@@ -28,8 +28,13 @@ export default async function handler(req, res) {
     const { error } = await db.from('movies').insert([row]);
     if (error) {
       if (error.code === '23505') return res.status(200).json({ status: 'exists', title: s.title }); // unique imdb_id
-      console.error('add title failed:', error.message);
-      return res.status(500).json({ error: 'Could not save the title. Please try again.' });
+      console.error('add title failed:', error.code, error.message);
+      const setup = ['42501', '42703', 'PGRST204', 'PGRST301'].includes(error.code) || /permission|row-level|column/i.test(error.message || '');
+      return res.status(500).json({
+        error: setup
+          ? 'The site is not fully set up to save titles yet. The site owner needs to finish the database setup.'
+          : 'Could not save the title. Please try again.',
+      });
     }
     return res.status(200).json({ status: 'added', title: s.title });
   } catch (e) {
