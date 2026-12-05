@@ -6,6 +6,7 @@ import { getMovies } from '../lib/supabase';
 import CinematicBackground from '../components/CinematicBackground';
 import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
+import AddTitleModal from '../components/AddTitleModal';
 import { ChevronLeft, ChevronRight, Download, Send } from 'lucide-react';
 
 
@@ -81,12 +82,28 @@ function NoticeBoard() {
 
 const PER_PAGE = 20;
 
+// Shown under the search results: lets a visitor add a title that is missing.
+function AddTitlePrompt({ onOpen, compact = false }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+      className={`text-center ${compact ? 'mt-2 mb-10 py-6' : 'py-6'} px-5 rounded-2xl max-w-xl mx-auto`}
+      style={{ background: 'rgba(201,168,76,0.05)', border: '1px solid rgba(201,168,76,0.15)' }}>
+      <h3 className="text-sm font-medium mb-1" style={{ color: '#e8c87a' }}>Can&apos;t find the movie or series you want?</h3>
+      <p className="text-xs mb-4" style={{ color: '#7a7a6a' }}>Search the movie database and add it to FlixBase yourself. It takes a few seconds.</p>
+      <button type="button" onClick={onOpen} className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs">
+        Add a movie or series
+      </button>
+    </motion.div>
+  );
+}
+
 export default function Home({ movies: initial }) {
   const [movies,  setMovies]  = useState(initial || []);
   const [query,   setQuery]   = useState('');
   const [filter,  setFilter]  = useState('All');
   const [page,    setPage]    = useState(1);
   const [loading, setLoading] = useState(!initial);
+  const [addOpen, setAddOpen] = useState(false);
 
   useEffect(() => {
     if (!initial) getMovies().then(d => { setMovies(d); setLoading(false); }).catch(() => setLoading(false));
@@ -293,7 +310,8 @@ export default function Home({ movies: initial }) {
                 <p className="text-sm mb-1" style={{ color: '#6a6a5a' }}>
                   &ldquo;<span style={{ color: '#b8b4a8' }}>{query}</span>&rdquo; isn&apos;t added yet.
                 </p>
-                <p className="text-xs" style={{ color: '#4a4a3a' }}>Try a different title or check the spelling.</p>
+                <p className="text-xs mb-6" style={{ color: '#4a4a3a' }}>Try a different title or check the spelling.</p>
+                <AddTitlePrompt onOpen={() => setAddOpen(true)} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -306,6 +324,8 @@ export default function Home({ movies: initial }) {
                   {paginated.map((m, i) => <MovieCard key={m.id} movie={m} index={i} />)}
                 </AnimatePresence>
               </motion.div>
+
+              {query.trim().length >= 2 && <AddTitlePrompt compact onOpen={() => setAddOpen(true)} />}
 
               {/* ══ PAGINATION ══ */}
               {totalPages > 1 && (
@@ -375,6 +395,15 @@ export default function Home({ movies: initial }) {
           )}
         </section>
       </div>
+
+      <AddTitleModal
+        open={addOpen}
+        initialQuery={query}
+        onClose={(changed) => {
+          setAddOpen(false);
+          if (changed) getMovies().then(setMovies).catch(() => {});
+        }}
+      />
     </>
   );
 }
