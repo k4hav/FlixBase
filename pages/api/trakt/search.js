@@ -31,6 +31,7 @@ export default async function handler(req, res) {
       })),
     });
   } catch (e) {
+    console.error('[trakt search]', e.status || '', e.message);
     return res.status(e.status === 429 ? 429 : 502).json({ error: 'Search is busy right now. Please try again in a moment.' });
   }
 }
