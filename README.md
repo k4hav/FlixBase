@@ -302,14 +302,31 @@ Add `?playerdebug=1` to a movie page address and click the gear icon. The panel 
 
 ---
 
-## 🎬 How to Add a Movie
+## 🎬 Adding Movies and Series
 
-Titles are managed in your Supabase project. There is no public form on the site.
+### Visitors (no login, no approval)
 
-1. Open **Supabase → Table Editor → `movies`** and click **Insert row**
-2. Fill in the title, year, type, poster URL and, for the player, `imdb_id` (for example `tt6921996`)
-3. Set `status` to `approved` so the title shows on the site
-4. The site refreshes within about a minute
+Search for a title on the home page. If it is not in the library, a **"Can't find the movie or series you want?"** box appears under the results. The button opens a search window that looks the title up in the Trakt database. One click on **Add** saves it to FlixBase with its IMDb id, TMDB id, year, genres, language, rating, runtime, description and poster. It is live immediately, and the visitor is told to refresh the site in a few seconds.
+
+Visitors only send a Trakt id. The server fetches every detail from Trakt itself, so nobody can add custom text or links. A title that already exists is never added twice.
+
+### Setup (once)
+
+1. Create a free app at [trakt.tv/oauth/applications/new](https://trakt.tv/oauth/applications/new) and copy the **Client ID**.
+2. In **Supabase → SQL Editor**, run `supabase/migrations/003_add_title_from_trakt.sql`.
+3. In **Vercel → Settings → Environment Variables**, add:
+
+| Variable | Needed | Purpose |
+|----------|--------|---------|
+| `TRAKT_CLIENT_ID` | Yes | Searches the Trakt database. Stays on the server |
+| `SUPABASE_SERVICE_ROLE_KEY` | Recommended | Lets the server save titles safely (Supabase → Project Settings → API) |
+| `TMDB_API_KEY` or `OMDB_API_KEY` | Optional | Finds a poster for the new title |
+
+4. Redeploy. Do **not** start any of these names with `NEXT_PUBLIC_`.
+
+### You (manual)
+
+Open **Supabase → Table Editor → `movies`** and insert a row. Set `status` to `approved` so it shows on the site.
 
 ---
 

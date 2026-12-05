@@ -17,11 +17,20 @@ create table if not exists movies (
   rating      text,
   poster_url  text,
   overview    text,
-  imdb_id     text check (imdb_id is null or imdb_id ~ '^tt[0-9]{6,10}$'),  -- player ke liye
+  imdb_id     text check (imdb_id is null or imdb_id ~ '^tt[0-9]{6,10}$'),  -- used by the player
+  tmdb_id     integer,
+  tmdb_type   text,                        -- 'movie' | 'tv'
+  trakt_id    integer,
+  runtime     integer,                     -- minutes
+  trailer_url text,
+  uploaded_by text,
+  status      text default 'pending',      -- 'approved' rows are shown on the site
   links       jsonb default '[]'::jsonb,   -- [{label, url, color}]
   featured    boolean default false,
   created_at  timestamptz default now()
 );
+
+create unique index if not exists movies_imdb_id_unique on movies (imdb_id) where imdb_id is not null;
 
 -- ── Row Level Security ────────────────────
 alter table movies   enable row level security;

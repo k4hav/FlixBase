@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Film, Heart, Send, Gamepad2, Home, Mail } from 'lucide-react';
+import { Film, Heart, Gamepad2, Home, Mail } from 'lucide-react';
 import { useCollection } from '../hooks/useCollection';
 
 export default function Navbar() {
@@ -75,23 +75,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-
-          {/* Telegram */}
-          <motion.a
-            href="https://t.me/+n3etNnm3RxI5NGZl"
-            target="_blank" rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -1 }} whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold relative overflow-hidden"
-            style={{ background: 'rgba(34,158,217,0.1)', border: '1px solid rgba(34,158,217,0.25)', color: '#4fc3f7' }}
-          >
-            <motion.div className="absolute inset-0 pointer-events-none"
-              style={{ background: 'linear-gradient(105deg,transparent 30%,rgba(79,195,247,0.1) 50%,transparent 70%)' }}
-              animate={{ x: ['-100%', '200%'] }}
-              transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', repeatDelay: 2 }}
-            />
-            <Send size={13} />
-            <span className="hidden sm:block tracking-wide">Telegram</span>
-          </motion.a>
 
           {/* Collection */}
           <Link href="/collection">
