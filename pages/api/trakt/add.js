@@ -33,6 +33,7 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ status: 'added', title: s.title });
   } catch (e) {
+    console.error('[trakt add]', e.status || '', e.message);
     return res.status(e.status === 404 ? 404 : 502).json({ error: 'Could not reach the movie database. Please try again.' });
   }
 }
