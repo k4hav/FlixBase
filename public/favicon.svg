@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Flixbase neon red play icon">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171018"/><stop offset=".48" stop-color="#030307"/><stop offset="1" stop-color="#190309"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffb0b8"/><stop offset=".18" stop-color="#ff1734"/><stop offset=".52" stop-color="#790014"/><stop offset=".78" stop-color="#ff253e"/><stop offset="1" stop-color="#ff9aa4"/></linearGradient>
+ <linearGradient id="play" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#ffb5bc"/><stop offset=".22" stop-color="#ff263c"/><stop offset=".68" stop-color="#e90020"/><stop offset="1" stop-color="#69000e"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ff1b36" stop-opacity=".08"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="28" y="28" width="456" height="456" rx="91"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+ <rect x="28" y="28" width="456" height="456" rx="91" fill="url(#bg)"/>
+ <path d="M-30 190 Q145 160 220 -35" fill="none" stroke="#a90020" stroke-width="18" opacity=".24"/>
+ <path d="M300 540 Q345 390 550 335" fill="none" stroke="#b90020" stroke-width="22" opacity=".25"/>
+ <path d="M-15 205 Q150 170 225 -25 M285 540 Q345 385 550 325" fill="none" stroke="#ff344c" stroke-width="3" opacity=".5"/>
+ <path d="M-12 198 Q145 168 220 -18 M292 535 Q350 385 545 330" fill="none" stroke="#ff6575" stroke-width="1" stroke-dasharray="15 13" opacity=".55"/>
+ <path d="M70 315 C145 250 310 185 430 215 C475 226 465 270 408 302 C310 358 165 410 102 374 C72 357 92 326 130 303" fill="none" stroke="#70000e" stroke-width="22" opacity=".7"/>
+ <path d="M70 315 C145 250 310 185 430 215 C475 226 465 270 408 302 C310 358 165 410 102 374 C72 357 92 326 130 303" fill="none" stroke="#ff092d" stroke-width="8" filter="url(#glow)"/>
+ <path d="M70 315 C145 250 310 185 430 215 C475 226 465 270 408 302 C310 358 165 410 102 374 C72 357 92 326 130 303" fill="none" stroke="#ffb2b9" stroke-width="2.5" opacity=".9"/>
+ <path d="M198 145 Q198 128 217 139 L360 222 Q379 233 360 246 L217 374 Q198 386 198 365Z" fill="#b9001b" opacity=".8" filter="url(#glow)"/>
+ <path d="M188 144 Q188 126 207 137 L353 221 Q372 232 353 245 L207 376 Q188 388 188 369Z" fill="url(#play)" stroke="#ff8995" stroke-width="2.5" filter="url(#glow)"/>
+ <path d="M199 146 Q199 139 207 144 L348 225 L199 244Z" fill="#fff" opacity=".22"/>
+ <rect x="28" y="28" width="456" height="456" rx="91" fill="url(#shine)"/>
+ <rect x="31" y="31" width="450" height="450" rx="88" fill="none" stroke="url(#rim)" stroke-width="7" filter="url(#glow)"/>
+ <rect x="39" y="39" width="434" height="434" rx="81" fill="none" stroke="#ff6577" stroke-opacity=".25" stroke-width="2"/>
+ <path d="M85 42 Q256 20 427 48" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+</g>
+</svg>
