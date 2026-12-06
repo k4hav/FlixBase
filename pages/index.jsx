@@ -114,12 +114,12 @@ export default function Home({ movies: initial }) {
   // Reset to page 1 when filter or search changes
   useEffect(() => { setPage(1); }, [query, filter]);
 
-  // 4 billboard titles: featured ones first, then the newest with a poster
+  // 7 billboard titles: featured ones first, then the newest with a poster
   const heroes = (() => {
     const withArt = movies.filter(m => m.poster_url);
     const picked = withArt.filter(m => m.featured);
-    [...withArt.filter(m => youtubeId(m.trailer_url)), ...withArt].forEach(m => { if (picked.length < 4 && !picked.includes(m)) picked.push(m); });
-    return picked.slice(0, 4);
+    [...withArt.filter(m => youtubeId(m.trailer_url)), ...withArt].forEach(m => { if (picked.length < 7 && !picked.includes(m)) picked.push(m); });
+    return picked.slice(0, 7);
   })();
   const [hi, setHi] = useState(0);
   const [paused, setPaused] = useState(false);
