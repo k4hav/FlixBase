@@ -13,8 +13,8 @@ export default function Live() {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>Live Matches — GetFlix</title>
-        <meta name="description" content="Watch live Sports Event on GetFlix" />
+        <title>Live Matches — FlixBase</title>
+        <meta name="description" content="Watch live Sports Event on FlixBase" />
       </Head>
       <CinematicBackground />
 

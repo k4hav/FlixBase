@@ -63,7 +63,7 @@ export default function SubmitGame() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Add Game / Modded App — GetFlix</title></Head>
+      <Head><title>Add Game / Modded App — FlixBase</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-24">
@@ -241,7 +241,7 @@ export default function SubmitGame() {
                   <Gamepad2 size={16}/>
                 </motion.div>
               : <Save size={16} />}
-            {loading ? 'Adding...' : 'Add to GetFlix'}
+            {loading ? 'Adding...' : 'Add to FlixBase'}
           </motion.button>
         </motion.div>
       </div>

@@ -57,7 +57,7 @@ const SHARE_PLATFORMS = [
 ];
 
 const SITE_URL = 'https://flix-base.vercel.app';
-const SHARE_TEXT = '🎬 Check out GetFlix — Watch movies, series & anime with download links! Free forever.';
+const SHARE_TEXT = '🎬 Check out FlixBase — Watch movies, series & anime with download links! Free forever.';
 
 export default function Support() {
   const handleShare = (p) => {
@@ -71,7 +71,7 @@ export default function Support() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Support Us — GetFlix</title></Head>
+      <Head><title>Support Us — FlixBase</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">
@@ -105,7 +105,7 @@ export default function Support() {
           </h1>
           <div className="divider-gold w-20 mx-auto mb-4" />
           <p className="text-sm leading-relaxed" style={{ color:'#a3a3a3' }}>
-            GetFlix is completely <span style={{ color:'#e50914' }}>free</span> and will always be.
+            FlixBase is completely <span style={{ color:'#e50914' }}>free</span> and will always be.
           </p>
         </motion.div>
 
@@ -123,7 +123,7 @@ export default function Support() {
             For Now — Just Share! 🚀
           </h2>
           <p className="text-xs leading-relaxed" style={{ color:'#8a8060' }}>
-            The best way to support GetFlix right now is to <span style={{ color:'#ff4d55' }}>share it with your friends and family</span>.
+            The best way to support FlixBase right now is to <span style={{ color:'#ff4d55' }}>share it with your friends and family</span>.
             Share it on WhatsApp groups, Telegram, Instagram stories — every share helps us grow!
           </p>
         </motion.div>
@@ -134,7 +134,7 @@ export default function Support() {
           style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(255,255,255,0.07)', backdropFilter:'blur(20px)' }}>
 
           <div className="section-tag mb-4 flex items-center gap-2">
-            <Share2 size={11} /> Share GetFlix
+            <Share2 size={11} /> Share FlixBase
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -177,7 +177,7 @@ export default function Support() {
         <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.5 }}
           className="text-center mt-6">
           <p className="text-xs" style={{ color:'#595959' }}>
-            Thank you for being part of GetFlix ❤️
+            Thank you for being part of FlixBase ❤️
           </p>
         </motion.div>
       </div>

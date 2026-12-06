@@ -33,7 +33,7 @@ function NoticeBoard() {
         <div className="flex-1 relative z-10">
           <p className="text-xs font-semibold mb-1" style={{ color:'#ff4d55' }}>Notice</p>
           <p className="text-[11px] leading-relaxed" style={{ color:'#a3a3a3' }}>
-            <span style={{ color:'#e50914' }}>Disclaimer:</span> GetFlix does not own or host any content.
+            <span style={{ color:'#e50914' }}>Disclaimer:</span> FlixBase does not own or host any content.
             All movies, series and links available here are sourced from the internet through deep online research
             We are not responsible for any third-party content. If you have a copyright concern, please{' '}
             <Link href="/contact">
@@ -46,20 +46,20 @@ function NoticeBoard() {
             </Link>
             {' '}and we will remove it immediately. 🙏
           </p>
-{/* Why GetFlix */}
+{/* Why FlixBase */}
 <div className="mt-4 pt-4 border-t border-white/10">
   <p
     className="text-xs font-semibold mb-1"
     style={{ color: '#e50914' }}
   >
-    Why GetFlix?
+    Why FlixBase?
   </p>
 
   <p
     className="text-[11px] leading-relaxed"
     style={{ color: '#a3a3a3' }}
   >
-   GetFlix is completely ad-free. 
+   FlixBase is completely ad-free. 
    I don’t place any ads on the platform. 
     I make finding and downloading content 
     easier by removing most of the unwanted 
@@ -89,7 +89,7 @@ function AddTitlePrompt({ onOpen, compact = false }) {
       className={`text-center ${compact ? 'mt-2 mb-10 py-6' : 'py-6'} px-5 rounded-2xl max-w-xl mx-auto`}
       style={{ background: 'rgba(229,9,20,0.05)', border: '1px solid rgba(229,9,20,0.15)' }}>
       <h3 className="text-sm font-medium mb-1" style={{ color: '#ff4d55' }}>Can&apos;t find the movie or series you want?</h3>
-      <p className="text-xs mb-4" style={{ color: '#7a7a6a' }}>Search the movie database and add it to GetFlix yourself. It takes a few seconds.</p>
+      <p className="text-xs mb-4" style={{ color: '#7a7a6a' }}>Search the movie database and add it to FlixBase yourself. It takes a few seconds.</p>
       <button type="button" onClick={onOpen} className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs">
         Add a movie or series
       </button>
@@ -147,9 +147,9 @@ export default function Home({ movies: initial }) {
     <>
       <Head>
         
-      <title>GetFlix: Free Movie Download Website | Watch Movies Online Free | Bollywood Hollywood Hindi</title>
-       <meta name="description" content="GetFlix is the best free movie website to download and watch Bollywood, Hollywood, Hindi dubbed movies, web series and anime. Get 4K, 1080p, 720p free download links. No subscription needed." />
-        <meta property="og:title" content="GetFlix — Discover movies, series & anime" />
+      <title>FlixBase: Free Movie Download Website | Watch Movies Online Free | Bollywood Hollywood Hindi</title>
+       <meta name="description" content="FlixBase is the best free movie website to download and watch Bollywood, Hollywood, Hindi dubbed movies, web series and anime. Get 4K, 1080p, 720p free download links. No subscription needed." />
+        <meta property="og:title" content="FlixBase — Discover movies, series & anime" />
         <meta property="og:description" content="Discover movies, web series & anime. Find download links and build your collection." />
         <meta name="google-site-verification" content="4R4CtipfBA-100wi1HYBeuWjzYxL5I_hYzQlkjIh9q0" />
         <link rel="canonical" href="https://flix-base.vercel.app" />
@@ -212,7 +212,7 @@ export default function Home({ movies: initial }) {
           </section>
         ) : (
           <section className="relative px-4 pt-32 pb-12 text-center">
-            <h1 className="font-brand text-5xl sm:text-7xl text-white">GET<span style={{ color: '#e50914' }}>FLIX</span></h1>
+            <h1 className="font-brand text-5xl sm:text-7xl text-white">FLIX<span style={{ color: '#e50914' }}>BASE</span></h1>
             <p className="text-sm mt-3" style={{ color: '#a3a3a3' }}>Movies, series and anime in one place.</p>
           </section>
         )}

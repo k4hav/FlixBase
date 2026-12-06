@@ -29,7 +29,7 @@ export default function Games() {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>Games & Modded Apps — GetFlix</title>
+        <title>Games & Modded Apps — FlixBase</title>
       </Head>
       <CinematicBackground />
 

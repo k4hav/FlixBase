@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { Search, X, Plus, Check, Loader2 } from 'lucide-react';
 
-// Search the movie database (through our own API, so no key is exposed) and add a title to GetFlix.
+// Search the movie database (through our own API, so no key is exposed) and add a title to FlixBase.
 export default function AddTitleModal({ open, initialQuery = '', onClose, onAdded }) {
   const [q, setQ] = useState(initialQuery);
   const [results, setResults] = useState([]);
@@ -91,7 +91,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
             <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-3">
               <div>
                 <h2 className="text-base font-medium" style={{ color: '#f0ece0' }}>Add a movie or series</h2>
-                <p className="text-xs mt-1" style={{ color: '#7a7a6a' }}>Search by name, then add it to GetFlix. It goes live right away.</p>
+                <p className="text-xs mt-1" style={{ color: '#7a7a6a' }}>Search by name, then add it to FlixBase. It goes live right away.</p>
               </div>
               <button type="button" onClick={close} aria-label="Close"
                 className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -115,7 +115,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
               {added > 0 && (
                 <div className="mb-3 px-3.5 py-3 rounded-xl text-xs leading-relaxed"
                   style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', color: '#6ee7b7' }}>
-                  Done. Your title is saved to the GetFlix database. Refresh the site in a few seconds to see it.
+                  Done. Your title is saved to the FlixBase database. Refresh the site in a few seconds to see it.
                 </div>
               )}
 

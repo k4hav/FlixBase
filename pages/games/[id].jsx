@@ -25,8 +25,8 @@ export default function GameDetail({ game }) {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>{game.title} — GetFlix Games</title>
-        <meta name="description" content={game.overview || `Download ${game.title} for free on GetFlix`} />
+        <title>{game.title} — FlixBase Games</title>
+        <meta name="description" content={game.overview || `Download ${game.title} for free on FlixBase`} />
       </Head>
       <CinematicBackground />
 
