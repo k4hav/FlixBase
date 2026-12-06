@@ -10,7 +10,7 @@ export default function GameDetail({ game }) {
     <div className="min-h-screen flex items-center justify-center bg-deep">
       <CinematicBackground />
       <div className="text-center z-10">
-        <h1 className="font-cinzel text-xl mb-4" style={{ fontFamily:'Cinzel,serif', color:'#a78bfa' }}>Not Found</h1>
+        <h1 className="font-cinzel text-xl mb-4" style={{ fontFamily:'Outfit, sans-serif', color:'#a78bfa' }}>Not Found</h1>
         <Link href="/games"><span className="btn-ghost px-4 py-2 rounded-lg text-sm inline-block cursor-pointer">← Back</span></Link>
       </div>
     </div>
@@ -25,8 +25,8 @@ export default function GameDetail({ game }) {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>{game.title} — FlixBase Games</title>
-        <meta name="description" content={game.overview || `Download ${game.title} for free on FlixBase`} />
+        <title>{game.title} — GetFlix Games</title>
+        <meta name="description" content={game.overview || `Download ${game.title} for free on GetFlix`} />
       </Head>
       <CinematicBackground />
 
@@ -43,9 +43,9 @@ export default function GameDetail({ game }) {
         <motion.div initial={{ opacity:0, x:-16 }} animate={{ opacity:1, x:0 }} className="mb-8">
           <Link href="/games">
             <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-              style={{ color:'#6a6a5a' }}
+              style={{ color:'#808080' }}
               onMouseEnter={e=>e.currentTarget.style.color=themeColor}
-              onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+              onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
               <ArrowLeft size={13} /> Back to Games
             </motion.div>
           </Link>
@@ -82,8 +82,8 @@ export default function GameDetail({ game }) {
                 ['Version',  game.version ? `v${game.version}` : null],
               ].filter(([,v]) => v).map(([k, v]) => (
                 <div key={k} className="flex justify-between">
-                  <span className="text-[10px] uppercase tracking-wider" style={{ color:'#4a4a3a' }}>{k}</span>
-                  <span className="text-xs" style={{ color:'#b8b4a8' }}>{v}</span>
+                  <span className="text-[10px] uppercase tracking-wider" style={{ color:'#595959' }}>{k}</span>
+                  <span className="text-xs" style={{ color:'#d2d2d2' }}>{v}</span>
                 </div>
               ))}
             </div>
@@ -94,7 +94,7 @@ export default function GameDetail({ game }) {
                 <div className="text-[9px] uppercase tracking-widest mb-2" style={{ color: themeColor }}>Mod Features</div>
                 <div className="space-y-1.5">
                   {['Unlocked Premium', 'No Ads', 'Free Download', 'Safe & Verified'].map((f, i) => (
-                    <div key={i} className="flex items-center gap-1.5 text-[10px]" style={{ color:'#b8b4a8' }}>
+                    <div key={i} className="flex items-center gap-1.5 text-[10px]" style={{ color:'#d2d2d2' }}>
                       <Shield size={9} style={{ color: themeColor }} /> {f}
                     </div>
                   ))}
@@ -126,7 +126,7 @@ export default function GameDetail({ game }) {
 
               {/* Title */}
               <h1 className="font-cinzel font-bold leading-tight mb-3"
-                style={{ fontFamily:'Cinzel,serif', fontSize:'clamp(1.5rem,4vw,2.4rem)',
+                style={{ fontFamily:'Outfit, sans-serif', fontSize:'clamp(1.5rem,4vw,2.4rem)',
                   color: themeColor,
                   textShadow: `0 0 30px ${themeColor}40`,
                   filter: `drop-shadow(0 0 20px ${themeColor}30)` }}>
@@ -142,10 +142,10 @@ export default function GameDetail({ game }) {
                         fill={i < Math.round(parseFloat(game.rating)/2) ? themeColor : 'none'}
                         style={{ color: i < Math.round(parseFloat(game.rating)/2) ? themeColor : 'rgba(255,255,255,0.12)' }} />
                     ))}
-                    <span className="text-lg font-bold ml-1" style={{ color: themeColor, fontFamily:'Cinzel,serif' }}>
+                    <span className="text-lg font-bold ml-1" style={{ color: themeColor, fontFamily:'Outfit, sans-serif' }}>
                       {game.rating}
                     </span>
-                    <span className="text-xs" style={{ color:'#4a4a3a' }}>/10</span>
+                    <span className="text-xs" style={{ color:'#595959' }}>/10</span>
                   </div>
                 )}
                 {game.version && (
@@ -182,7 +182,7 @@ export default function GameDetail({ game }) {
               </div>
 
               {links.length === 0 ? (
-                <p className="text-sm italic" style={{ color:'#4a4a3a' }}>No download links added yet.</p>
+                <p className="text-sm italic" style={{ color:'#595959' }}>No download links added yet.</p>
               ) : (
                 <div className="flex flex-wrap gap-3">
                   {links.map((l, i) => (

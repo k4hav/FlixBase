@@ -15,7 +15,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     <div className="min-h-screen flex items-center justify-center bg-deep">
     <CinematicBackground />
     <div className="text-center z-10">
-    <h1 className="font-cinzel text-xl mb-4" style={{ fontFamily:'Cinzel,serif', color:'#c9a84c' }}>Not Found</h1>
+    <h1 className="font-cinzel text-xl mb-4" style={{ fontFamily:'Outfit, sans-serif', color:'#e50914' }}>Not Found</h1>
     <Link href="/"><span className="btn-ghost px-4 py-2 rounded-lg text-sm inline-block cursor-pointer">← Back</span></Link>
     </div>
     </div>
@@ -27,12 +27,12 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
   return (
     <div className="min-h-screen bg-deep">
     <Head>
-   <title>{movie.title} {movie.year || ''} Free Download — Watch {movie.language || 'Hindi'} {movie.type || 'Movie'} Online | FlixBase</title>
+   <title>{movie.title} {movie.year || ''} Free Download — Watch {movie.language || 'Hindi'} {movie.type || 'Movie'} Online | GetFlix</title>
 <meta name="keywords" content={`${movie.title} download, ${movie.title} free download, ${movie.title} ${movie.year || ''} download, watch ${movie.title} online free, ${movie.title} ${movie.language || 'hindi'} download, ${movie.title} 1080p download, ${movie.title} 4k download, ${movie.title} 720p, ${movie.genre || ''} movies download free`} />
-    <meta name="description" content={`Download ${movie.title} ${movie.year || ''} in 4K, 1080p, 720p. ${movie.overview || `Watch ${movie.title} online or download for free on FlixBase.`}`} />
+    <meta name="description" content={`Download ${movie.title} ${movie.year || ''} in 4K, 1080p, 720p. ${movie.overview || `Watch ${movie.title} online or download for free on GetFlix.`}`} />
     <meta name="keywords" content={`${movie.title} download, ${movie.title} ${movie.year || ''}, ${movie.title} ${movie.language || 'hindi'}, ${movie.title} 1080p, ${movie.title} 4k, ${movie.genre || ''} movies download`} />
-    <meta property="og:title" content={movie.title + ' — FlixBase'} />
-    <meta property="og:description" content={movie.overview || 'Watch and download on FlixBase'} />
+    <meta property="og:title" content={movie.title + ' — GetFlix'} />
+    <meta property="og:description" content={movie.overview || 'Watch and download on GetFlix'} />
     {movie.poster_url && <meta property="og:image" content={movie.poster_url} />}
     </Head>
 
@@ -167,9 +167,9 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     <motion.div initial={{ opacity:0, x:-16 }} animate={{ opacity:1, x:0 }} className="mb-8">
     <Link href="/">
     <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-    style={{ color:'#6a6a5a' }}
-    onMouseEnter={e=>e.currentTarget.style.color='#c9a84c'}
-    onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+    style={{ color:'#808080' }}
+    onMouseEnter={e=>e.currentTarget.style.color='#e50914'}
+    onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
     <ArrowLeft size={13} /> Back to Library
     </motion.div>
     </Link>
@@ -184,7 +184,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     {movie.poster_url
       ? <img src={movie.poster_url} alt={movie.title} className="w-full aspect-[2/3] object-cover" />
       : <div className="w-full aspect-[2/3] flex items-center justify-center" style={{ background:'#131320' }}>
-      <Film size={40} style={{ color:'#6a6a5a' }} />
+      <Film size={40} style={{ color:'#808080' }} />
       </div>
     }
     </div>
@@ -192,12 +192,12 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     {movie.uploaded_by && (
       <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.4 }}
       className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs"
-      style={{ background:'rgba(201,168,76,0.06)', border:'1px solid rgba(201,168,76,0.15)' }}>
-      <User size={12} style={{ color:'#c9a84c', flexShrink:0 }} />
+      style={{ background:'rgba(229,9,20,0.06)', border:'1px solid rgba(229,9,20,0.15)' }}>
+      <User size={12} style={{ color:'#e50914', flexShrink:0 }} />
       <div>
-      <div className="text-[9px] uppercase tracking-wider mb-0.5" style={{ color:'#4a4a3a' }}>Uploaded by</div>
-      <div className="font-medium" style={{ color:'#e8c87a' }}>{movie.uploaded_by}</div>
-      <div className="text-[9px] mt-0.5" style={{ color:'#4a4a3a' }}>Thanks for contributing! 🙌</div>
+      <div className="text-[9px] uppercase tracking-wider mb-0.5" style={{ color:'#595959' }}>Uploaded by</div>
+      <div className="font-medium" style={{ color:'#ff4d55' }}>{movie.uploaded_by}</div>
+      <div className="text-[9px] mt-0.5" style={{ color:'#595959' }}>Thanks for contributing! 🙌</div>
       </div>
       </motion.div>
     )}
@@ -206,8 +206,8 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     {[['Type',movie.type],['Language',movie.language],['Year',movie.year],['Genre',movie.genre]]
       .filter(([,v])=>v).map(([k,v])=>(
         <div key={k} className="flex justify-between">
-        <span className="text-[10px] uppercase tracking-wider" style={{ color:'#4a4a3a' }}>{k}</span>
-        <span className="text-xs" style={{ color:'#b8b4a8' }}>{v}</span>
+        <span className="text-[10px] uppercase tracking-wider" style={{ color:'#595959' }}>{k}</span>
+        <span className="text-xs" style={{ color:'#d2d2d2' }}>{v}</span>
         </div>
       ))}
       </div>
@@ -219,9 +219,8 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
       <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}>
       {movie.featured && <span className="inline-block mb-3 badge badge-gold">Featured</span>}
       <h1 className="font-cinzel font-semibold leading-tight mb-3"
-      style={{ fontFamily:'Cinzel,serif', fontSize:'clamp(1.5rem,4vw,2.4rem)',
-        letterSpacing:'0.05em', background:'linear-gradient(135deg,#f5e4a8,#c9a84c)',
-          WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
+      style={{ fontFamily:'Outfit, sans-serif', fontSize:'clamp(1.5rem,4vw,2.4rem)',
+        letterSpacing:'-0.01em', fontWeight:800, color:'#fff' }}>
           {movie.title}
           </h1>
 
@@ -229,12 +228,12 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
             <div className="flex items-center gap-3 mb-4">
             <div className="flex gap-0.5">
             {[...Array(5)].map((_,i)=>(
-              <Star key={i} size={14} fill={i<stars?'#c9a84c':'none'}
-              style={{ color:i<stars?'#c9a84c':'rgba(255,255,255,0.12)' }} />
+              <Star key={i} size={14} fill={i<stars?'#e50914':'none'}
+              style={{ color:i<stars?'#e50914':'rgba(255,255,255,0.12)' }} />
             ))}
             </div>
-            <span className="text-xl font-semibold" style={{ color:'#e8c87a', fontFamily:'Cinzel,serif' }}>{movie.rating}</span>
-            <span className="text-xs" style={{ color:'#4a4a3a' }}>/10</span>
+            <span className="text-xl font-semibold" style={{ color:'#ff4d55', fontFamily:'Outfit, sans-serif' }}>{movie.rating}</span>
+            <span className="text-xs" style={{ color:'#595959' }}>/10</span>
             </div>
           )}
 
@@ -364,7 +363,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     <div className="section-tag mb-3 flex items-center gap-2">📝 Message from Uploader</div>
 
     <div className="relative rounded-2xl overflow-hidden p-4"
-      style={{ background:'rgba(14,14,22,0.85)', border:'1px solid rgba(201,168,76,0.22)' }}>
+      style={{ background:'rgba(14,14,22,0.85)', border:'1px solid rgba(229,9,20,0.22)' }}>
 
       {/* Light swipe */}
       <motion.div className="absolute inset-0 pointer-events-none"
@@ -373,7 +372,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
         transition={{ repeat:Infinity, duration:6, ease:'easeInOut', repeatDelay:2 }}
       />
 
-      <p className="relative z-10 text-xs leading-relaxed whitespace-pre-line" style={{ color:'#b8b4a8' }}>
+      <p className="relative z-10 text-xs leading-relaxed whitespace-pre-line" style={{ color:'#d2d2d2' }}>
         {movie.instruction}
       </p>
     </div>
@@ -387,7 +386,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
           </div>
 
           {links.length === 0
-            ? <p className="text-sm italic" style={{ color:'#4a4a3a' }}>No download links added yet.</p>
+            ? <p className="text-sm italic" style={{ color:'#595959' }}>No download links added yet.</p>
             : (
               <div className="flex flex-wrap gap-3">
               {links.map((l, i) => (

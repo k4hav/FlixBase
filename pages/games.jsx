@@ -29,7 +29,7 @@ export default function Games() {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>Games & Modded Apps — FlixBase</title>
+        <title>Games & Modded Apps — GetFlix</title>
       </Head>
       <CinematicBackground />
 
@@ -48,7 +48,7 @@ export default function Games() {
             </div>
           </div>
           <h1 className="font-cinzel font-bold text-2xl sm:text-3xl mb-2"
-            style={{ fontFamily:'Cinzel,serif',
+            style={{ fontFamily:'Outfit, sans-serif',
               background:'linear-gradient(135deg,#a78bfa,#4ade80)',
               WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
             Games & Modded Apps
@@ -75,7 +75,7 @@ export default function Games() {
               className="px-4 py-1.5 rounded-full text-xs font-medium transition-all"
               style={filter === t
                 ? { background:'rgba(139,92,246,0.15)', border:'1px solid rgba(139,92,246,0.4)', color:'#a78bfa' }
-                : { background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)', color:'#6a6a5a' }
+                : { background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)', color:'#808080' }
               }>{t}</motion.button>
           ))}
         </div>
@@ -87,7 +87,7 @@ export default function Games() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-sm" style={{ color:'#6a6a5a' }}>Nothing found</p>
+            <p className="text-sm" style={{ color:'#808080' }}>Nothing found</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -141,7 +141,7 @@ export default function Games() {
                     {item.version && (
                       <div className="absolute bottom-2 left-2">
                         <span className="text-[10px] px-2 py-0.5 rounded"
-                          style={{ background:'rgba(0,0,0,0.7)', color:'#c9a84c', border:'1px solid rgba(201,168,76,0.2)' }}>
+                          style={{ background:'rgba(0,0,0,0.7)', color:'#e50914', border:'1px solid rgba(229,9,20,0.2)' }}>
                           v{item.version}
                         </span>
                       </div>
@@ -150,22 +150,22 @@ export default function Games() {
                     {/* Download count */}
                     {item.links?.length > 0 && (
                       <div className="absolute bottom-2 right-2 flex items-center gap-1 px-1.5 py-0.5 rounded-md"
-                        style={{ background:'rgba(10,10,15,0.75)', border:'1px solid rgba(201,168,76,0.15)' }}>
-                        <Download size={9} style={{ color:'#c9a84c' }} />
-                        <span className="text-[10px]" style={{ color:'#c9a84c' }}>{item.links.length}</span>
+                        style={{ background:'rgba(10,10,15,0.75)', border:'1px solid rgba(229,9,20,0.15)' }}>
+                        <Download size={9} style={{ color:'#e50914' }} />
+                        <span className="text-[10px]" style={{ color:'#e50914' }}>{item.links.length}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Info */}
                   <div className="p-3">
-                    <h3 className="font-medium text-sm line-clamp-1 mb-1" style={{ color:'#e8e4d8' }}>
+                    <h3 className="font-medium text-sm line-clamp-1 mb-1" style={{ color:'#f5f5f5' }}>
                       {item.title}
                     </h3>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px]" style={{ color:'#6a6a5a' }}>{item.category || item.type}</span>
+                      <span className="text-[10px]" style={{ color:'#808080' }}>{item.category || item.type}</span>
                       {item.rating && (
-                        <span className="flex items-center gap-0.5 text-[10px]" style={{ color:'#c9a84c' }}>
+                        <span className="flex items-center gap-0.5 text-[10px]" style={{ color:'#e50914' }}>
                           <Star size={8} fill="currentColor" />{item.rating}
                         </span>
                       )}

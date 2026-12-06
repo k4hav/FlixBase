@@ -42,7 +42,7 @@ async function probe(url) {
 const CSS = `
 .vp-root { color: #a8a8b0; }
 .vp-root button, .vp-root select { font: inherit; }
-.vp-root button:focus-visible, .vp-root select:focus-visible, .vp-root a:focus-visible { outline: 2px solid #e8c87a; outline-offset: 2px; }
+.vp-root button:focus-visible, .vp-root select:focus-visible, .vp-root a:focus-visible { outline: 2px solid #ff4d55; outline-offset: 2px; }
 @keyframes vp-spin { to { transform: rotate(360deg); } }
 
 .vp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -60,7 +60,7 @@ const CSS = `
 .vp-sub { font-size: 12px; color: #9a9aa4; }
 
 .vp-load, .vp-fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; text-align: center; background: #08080c; }
-.vp-spinner { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.14); border-top-color: #e8c87a; animation: vp-spin .9s linear infinite; }
+.vp-spinner { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.14); border-top-color: #ff4d55; animation: vp-spin .9s linear infinite; }
 .vp-load-t { font-size: 13px; color: #c8c8d0; }
 
 .vp-bar { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -68,7 +68,7 @@ const CSS = `
 .vp-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; border-radius: 10px; cursor: pointer; color: #c8c8d0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .15s, border-color .15s, color .15s; }
 .vp-btn:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; }
 .vp-btn:disabled { opacity: .4; cursor: default; }
-.vp-btn[aria-pressed="true"] { color: #f2e2b0; background: rgba(232,200,122,.14); border-color: rgba(232,200,122,.5); }
+.vp-btn[aria-pressed="true"] { color: #f2e2b0; background: rgba(229,9,20,.14); border-color: rgba(229,9,20,.5); }
 .vp-icon { padding: 8px 10px; }
 .vp-select { font-size: 13px; padding: 8px 10px; border-radius: 10px; cursor: pointer; color: #e4e4ea; background: #14141b; border: 1px solid rgba(255,255,255,.12); }
 .vp-lbl { font-size: 12px; color: #8a8a94; }
@@ -79,7 +79,7 @@ const CSS = `
 .vp-row + .vp-row { margin-top: 14px; }
 .vp-hint { font-size: 11px; color: #70707a; margin-top: 2px; }
 .vp-diag { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); font: 11px/1.7 ui-monospace, Menlo, monospace; color: #8a8a94; word-break: break-all; }
-.vp-diag a { color: #e8c87a; text-decoration: underline; }
+.vp-diag a { color: #ff4d55; text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) { .vp-root * { animation: none !important; transition: none !important; } }
 `;
@@ -92,7 +92,7 @@ function Toggle({ on, onChange, label, hint }) {
         <span style={{ display: 'block' }}>{label}</span>
         {hint && <span className="vp-hint" style={{ display: 'block' }}>{hint}</span>}
       </span>
-      <span style={{ position: 'relative', flexShrink: 0, width: 36, height: 20, borderRadius: 999, transition: 'background .2s', background: on ? 'rgba(232,200,122,.6)' : 'rgba(255,255,255,.14)' }}>
+      <span style={{ position: 'relative', flexShrink: 0, width: 36, height: 20, borderRadius: 999, transition: 'background .2s', background: on ? 'rgba(229,9,20,.6)' : 'rgba(255,255,255,.14)' }}>
         <span style={{ position: 'absolute', top: 3, left: on ? 19 : 3, width: 14, height: 14, borderRadius: '50%', transition: 'left .2s', background: '#fff' }} />
       </span>
     </button>

@@ -50,14 +50,14 @@ const SHARE_PLATFORMS = [
   },
   {
     name: 'Copy Link',
-    color: '#c9a84c',
+    color: '#e50914',
     url: null,
-    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" strokeWidth="2" width="20" height="20"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+    icon: <svg viewBox="0 0 24 24" fill="none" stroke="#e50914" strokeWidth="2" width="20" height="20"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
   },
 ];
 
 const SITE_URL = 'https://flix-base.vercel.app';
-const SHARE_TEXT = '🎬 Check out FlixBase — Watch movies, series & anime with download links! Free forever.';
+const SHARE_TEXT = '🎬 Check out GetFlix — Watch movies, series & anime with download links! Free forever.';
 
 export default function Support() {
   const handleShare = (p) => {
@@ -71,7 +71,7 @@ export default function Support() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Support Us — FlixBase</title></Head>
+      <Head><title>Support Us — GetFlix</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">
@@ -80,9 +80,9 @@ export default function Support() {
         <motion.div initial={{ opacity:0, x:-14 }} animate={{ opacity:1, x:0 }} className="mb-6">
           <Link href="/">
             <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-              style={{ color:'#6a6a5a' }}
-              onMouseEnter={e=>e.currentTarget.style.color='#c9a84c'}
-              onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+              style={{ color:'#808080' }}
+              onMouseEnter={e=>e.currentTarget.style.color='#e50914'}
+              onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
               <ArrowLeft size={13} /> Back
             </motion.div>
           </Link>
@@ -94,36 +94,36 @@ export default function Support() {
             animate={{ scale:[1,1.12,1] }}
             transition={{ repeat:Infinity, duration:2.5, ease:'easeInOut' }}
             className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
-            style={{ background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.3)' }}>
-            <Heart size={28} fill="#c9a84c" style={{ color:'#c9a84c' }} />
+            style={{ background:'rgba(229,9,20,0.1)', border:'1px solid rgba(229,9,20,0.3)' }}>
+            <Heart size={28} fill="#e50914" style={{ color:'#e50914' }} />
           </motion.div>
           <h1 className="font-cinzel font-bold text-2xl sm:text-3xl mb-3"
-            style={{ fontFamily:'Cinzel,serif',
-              background:'linear-gradient(135deg,#f5e4a8,#c9a84c)',
+            style={{ fontFamily:'Outfit, sans-serif',
+              background:'linear-gradient(135deg,#ff8a90,#e50914)',
               WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
             Support Us
           </h1>
           <div className="divider-gold w-20 mx-auto mb-4" />
-          <p className="text-sm leading-relaxed" style={{ color:'#8a8778' }}>
-            FlixBase is completely <span style={{ color:'#c9a84c' }}>free</span> and will always be.
+          <p className="text-sm leading-relaxed" style={{ color:'#a3a3a3' }}>
+            GetFlix is completely <span style={{ color:'#e50914' }}>free</span> and will always be.
           </p>
         </motion.div>
 
         {/* Support card */}
         <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
           className="p-6 rounded-2xl mb-6 text-center relative overflow-hidden"
-          style={{ background:'rgba(201,168,76,0.06)', border:'1px solid rgba(201,168,76,0.2)' }}>
+          style={{ background:'rgba(229,9,20,0.06)', border:'1px solid rgba(229,9,20,0.2)' }}>
           <motion.div className="absolute inset-0 pointer-events-none"
-            style={{ background:'linear-gradient(105deg,transparent 30%,rgba(201,168,76,0.06) 50%,transparent 70%)' }}
+            style={{ background:'linear-gradient(105deg,transparent 30%,rgba(229,9,20,0.06) 50%,transparent 70%)' }}
             animate={{ x:['-100%','200%'] }}
             transition={{ repeat:Infinity, duration:4, ease:'easeInOut', repeatDelay:2 }}
           />
-          <Share2 size={28} className="mx-auto mb-3" style={{ color:'#c9a84c' }} />
-          <h2 className="font-cinzel font-semibold text-lg mb-2" style={{ fontFamily:'Cinzel,serif', color:'#e8c87a' }}>
+          <Share2 size={28} className="mx-auto mb-3" style={{ color:'#e50914' }} />
+          <h2 className="font-cinzel font-semibold text-lg mb-2" style={{ fontFamily:'Outfit, sans-serif', color:'#ff4d55' }}>
             For Now — Just Share! 🚀
           </h2>
           <p className="text-xs leading-relaxed" style={{ color:'#8a8060' }}>
-            The best way to support FlixBase right now is to <span style={{ color:'#e8c87a' }}>share it with your friends and family</span>.
+            The best way to support GetFlix right now is to <span style={{ color:'#ff4d55' }}>share it with your friends and family</span>.
             Share it on WhatsApp groups, Telegram, Instagram stories — every share helps us grow!
           </p>
         </motion.div>
@@ -134,7 +134,7 @@ export default function Support() {
           style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(255,255,255,0.07)', backdropFilter:'blur(20px)' }}>
 
           <div className="section-tag mb-4 flex items-center gap-2">
-            <Share2 size={11} /> Share FlixBase
+            <Share2 size={11} /> Share GetFlix
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -163,11 +163,11 @@ export default function Support() {
           {/* Share URL box */}
           <div className="mt-4 p-3 rounded-xl flex items-center gap-2"
             style={{ background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)' }}>
-            <span className="text-xs flex-1 truncate" style={{ color:'#6a6a5a' }}>{SITE_URL}</span>
+            <span className="text-xs flex-1 truncate" style={{ color:'#808080' }}>{SITE_URL}</span>
             <motion.button whileHover={{ scale:1.05 }} whileTap={{ scale:0.95 }}
               onClick={() => { navigator.clipboard?.writeText(SITE_URL); alert('Copied! 🔗'); }}
               className="text-xs px-3 py-1.5 rounded-lg flex-shrink-0"
-              style={{ background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.25)', color:'#c9a84c' }}>
+              style={{ background:'rgba(229,9,20,0.1)', border:'1px solid rgba(229,9,20,0.25)', color:'#e50914' }}>
               Copy
             </motion.button>
           </div>
@@ -176,8 +176,8 @@ export default function Support() {
         {/* Thank you */}
         <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.5 }}
           className="text-center mt-6">
-          <p className="text-xs" style={{ color:'#4a4a3a' }}>
-            Thank you for being part of FlixBase ❤️
+          <p className="text-xs" style={{ color:'#595959' }}>
+            Thank you for being part of GetFlix ❤️
           </p>
         </motion.div>
       </div>
