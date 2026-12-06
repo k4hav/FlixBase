@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { SITE } from '../lib/seo';
+import { SITE, movieUrl } from '../lib/seo';
 
 const STATIC = [
   ['/', 'daily', '1.0'],
@@ -17,7 +17,7 @@ export async function getServerSideProps({ res }) {
   let movies = [];
   let games = [];
   try {
-    const m = await supabase.from('movies').select('id, created_at').eq('status', 'approved').order('created_at', { ascending: false }).limit(5000);
+    const m = await supabase.from('movies').select('id, title, year, created_at').eq('status', 'approved').order('created_at', { ascending: false }).limit(5000);
     movies = m.data || [];
   } catch {}
   try {
@@ -32,7 +32,7 @@ export async function getServerSideProps({ res }) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${STATIC.map(([l, f, p]) => url(l, f, p)).join('\n')}
-${movies.map((m) => url(`/movies/${m.id}`, 'weekly', '0.8', day(m.created_at))).join('\n')}
+${movies.map((m) => url(movieUrl(m), 'weekly', '0.8', day(m.created_at))).join('\n')}
 ${games.map((g) => url(`/games/${g.id}`, 'weekly', '0.5', day(g.created_at))).join('\n')}
 </urlset>`;
 

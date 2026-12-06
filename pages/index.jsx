@@ -7,6 +7,7 @@ import CinematicBackground from '../components/CinematicBackground';
 import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
 import AddTitleModal from '../components/AddTitleModal';
+import { movieUrl } from '../lib/seo';
 import { ChevronLeft, ChevronRight, Download, Play, Info } from 'lucide-react';
 
 
@@ -201,7 +202,7 @@ export default function Home({ movies: initial }) {
                   </p>
                 )}
                 <div className="flex items-center gap-3">
-                  <Link href={`/movies/${hero.id}`}
+                  <Link href={movieUrl(hero)}
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold transition-colors"
                     style={{ background: '#fff', color: '#000' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.75)'}
@@ -218,7 +219,7 @@ export default function Home({ movies: initial }) {
                 </div>
               </div>
 
-              <Link href={`/movies/${hero.id}`} className="hidden md:block flex-shrink-0">
+              <Link href={movieUrl(hero)} className="hidden md:block flex-shrink-0">
                 <img src={hero.poster_url} alt={hero.title}
                   className="rounded-2xl object-cover"
                   style={{ width: 240, aspectRatio: '2/3', boxShadow: '0 20px 60px rgba(0,0,0,0.7)' }} />

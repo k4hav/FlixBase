@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Star, Tv2, Plus, Check } from 'lucide-react';
 import { useCollection } from '../hooks/useCollection';
+import { movieUrl } from '../lib/seo';
 
 export default function MovieCard({ movie }) {
   const { addToCollection, removeFromCollection, isInCollection } = useCollection();
@@ -13,7 +14,7 @@ export default function MovieCard({ movie }) {
   };
 
   return (
-    <Link href={`/movies/${movie.id}`} className="group block movie-card">
+    <Link href={movieUrl(movie)} className="group block movie-card">
       <div
         className="relative aspect-[2/3] overflow-hidden rounded-[14px] transition-shadow duration-300 group-hover:shadow-[0_14px_40px_rgba(0,0,0,0.6)]"
         style={{ background: '#1c1c1e', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.06)' }}
