@@ -164,7 +164,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     )}
 
     <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-20">
-    <motion.div initial={{ opacity:0, x:-16 }} animate={{ opacity:1, x:0 }} className="mb-8">
+    <motion.div initial={{ opacity:0, x:-16 }} animate={{ opacity:1, x:0 }} className="mb-5">
     <Link href="/">
     <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
     style={{ color:'#808080' }}
@@ -174,6 +174,20 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     </motion.div>
     </Link>
     </motion.div>
+
+    {/* ── PLAYER FIRST ── */}
+    {isEmbedConfigured(isSeriesType(movie.type), { imdbId, tmdbId }) && (
+      <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="mb-12">
+        <VideoPlayer
+          movieId={movie.id}
+          title={movie.title}
+          posterUrl={movie.poster_url}
+          imdbId={imdbId}
+          tmdbId={tmdbId}
+          isSeries={isSeriesType(movie.type)}
+        />
+      </motion.div>
+    )}
 
     <div className="flex flex-col md:flex-row gap-8 lg:gap-12">
     {/* Poster */}
@@ -474,22 +488,6 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
           </div>
           </div>
 
-          {/* ── WATCH NOW (in-built player, IMDb id se embed) ── */}
-          {isEmbedConfigured(isSeriesType(movie.type), { imdbId, tmdbId }) && (
-            <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }} className="mt-10">
-              <div className="section-tag mb-3 flex items-center gap-2">
-                <Play size={11} /> Watch Now
-              </div>
-              <VideoPlayer
-                movieId={movie.id}
-                title={movie.title}
-                posterUrl={movie.poster_url}
-                imdbId={imdbId}
-                tmdbId={tmdbId}
-                isSeries={isSeriesType(movie.type)}
-              />
-            </motion.div>
-          )}
           </div>
           </div>
   );

@@ -16,8 +16,8 @@ export default function Document() {
   <link rel="manifest" href="/site.webmanifest" />
 
   {/* Theme */}
-  <meta name="theme-color" content="#141414" />
-  <meta name="msapplication-TileColor" content="#141414" />
+  <meta name="theme-color" content="#0d0d0f" />
+  <meta name="msapplication-TileColor" content="#0d0d0f" />
 
   {/* Primary SEO */}
   <meta name="description" content="FlixBase — Best free movie website to watch and download Hindi, Hollywood, Bollywood movies online. Free movie download website with 4K, 1080p, 720p links. Watch web series and anime free." />

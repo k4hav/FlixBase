@@ -15,15 +15,15 @@ export default function MovieCard({ movie }) {
   return (
     <Link href={`/movies/${movie.id}`} className="group block movie-card">
       <div
-        className="relative aspect-[2/3] overflow-hidden rounded-md transition-transform duration-300 group-hover:scale-[1.04] group-hover:z-10"
-        style={{ background: '#1f1f1f' }}
+        className="relative aspect-[2/3] overflow-hidden rounded-[14px] transition-shadow duration-300 group-hover:shadow-[0_14px_40px_rgba(0,0,0,0.6)]"
+        style={{ background: '#1c1c1e', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.06)' }}
       >
         {movie.poster_url && (
           <img
             src={movie.poster_url}
             alt={movie.title}
-            loading="lazy"
-            className="w-full h-full object-cover"
+            loading="lazy" decoding="async"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
             onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
           />
         )}
@@ -41,8 +41,8 @@ export default function MovieCard({ movie }) {
         />
 
         {(movie.type && movie.type !== 'Movie') && (
-          <span className="absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded-sm text-white"
-            style={{ background: 'rgba(229,9,20,0.92)' }}>
+          <span className="absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
+            style={{ background: 'rgba(30,30,30,0.7)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.18)' }}>
             {movie.type}
           </span>
         )}
@@ -53,8 +53,8 @@ export default function MovieCard({ movie }) {
           title={inColl ? 'Remove from My List' : 'Add to My List'}
           className={`absolute bottom-2 right-2 w-8 h-8 rounded-full flex items-center justify-center transition-opacity focus:opacity-100 group-hover:opacity-100 ${inColl ? 'opacity-100' : 'opacity-0'}`}
           style={{
-            background: 'rgba(20,20,20,0.85)',
-            border: '1.5px solid rgba(255,255,255,0.7)',
+            background: 'rgba(30,30,30,0.7)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid rgba(255,255,255,0.25)',
             color: '#fff',
           }}
         >
