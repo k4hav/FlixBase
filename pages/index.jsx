@@ -8,6 +8,7 @@ import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
 import AddTitleModal from '../components/AddTitleModal';
 import { movieUrl } from '../lib/seo';
+import HeroTrailer, { youtubeId } from '../components/HeroTrailer';
 import { ChevronLeft, ChevronRight, Download, Play, Info } from 'lucide-react';
 
 
@@ -117,17 +118,45 @@ export default function Home({ movies: initial }) {
   const heroes = (() => {
     const withArt = movies.filter(m => m.poster_url);
     const picked = withArt.filter(m => m.featured);
-    withArt.forEach(m => { if (picked.length < 4 && !picked.includes(m)) picked.push(m); });
+    [...withArt.filter(m => youtubeId(m.trailer_url)), ...withArt].forEach(m => { if (picked.length < 4 && !picked.includes(m)) picked.push(m); });
     return picked.slice(0, 4);
   })();
   const [hi, setHi] = useState(0);
   const [paused, setPaused] = useState(false);
+  const hero = heroes[hi % Math.max(heroes.length, 1)];
+
+  // trailer behind the billboard: desktop only, skipped for reduced motion / data saver
+  const [trailerOk, setTrailerOk] = useState(false);
+  const [trailerFor, setTrailerFor] = useState({}); // id -> youtube id (looked up for titles saved without one)
+  const [trailerOn, setTrailerOn] = useState(false);
+  useEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const saver = navigator.connection?.saveData;
+    setTrailerOk(window.innerWidth >= 768 && !reduce && !saver);
+  }, []);
+  const heroTrailer = hero ? (youtubeId(hero.trailer_url) || trailerFor[hero.id] || null) : null;
+  useEffect(() => {
+    if (!trailerOk || !hero || youtubeId(hero.trailer_url) || trailerFor[hero.id] !== undefined || !hero.imdb_id) return;
+    let off = false;
+    fetch(`/api/trailer?imdb=${hero.imdb_id}${/series|anime/i.test(hero.type || '') ? '&series=1' : ''}`)
+      .then(r => r.json()).then(d => { if (!off) setTrailerFor(t => ({ ...t, [hero.id]: d.youtubeId || null })); })
+      .catch(() => { if (!off) setTrailerFor(t => ({ ...t, [hero.id]: null })); });
+    return () => { off = true; };
+  }, [hero?.id, trailerOk]);
+  // let the poster show first, then start the video
+  useEffect(() => {
+    setTrailerOn(false);
+    if (!trailerOk || !heroTrailer) return;
+    const t = setTimeout(() => setTrailerOn(true), 900);
+    return () => clearTimeout(t);
+  }, [hero?.id, heroTrailer, trailerOk]);
+
+  // rotate: quickly without a trailer, give a trailer 30s
   useEffect(() => {
     if (heroes.length < 2 || paused) return;
-    const t = setInterval(() => setHi(i => (i + 1) % heroes.length), 6000);
-    return () => clearInterval(t);
-  }, [heroes.length, paused]);
-  const hero = heroes[hi % Math.max(heroes.length, 1)];
+    const t = setTimeout(() => setHi(i => (i + 1) % heroes.length), trailerOn ? 30000 : 6000);
+    return () => clearTimeout(t);
+  }, [heroes.length, paused, hi, trailerOn]);
   const types = ['All', 'Movie', 'Series', 'Anime', 'Documentary'];
 
   const filtered = movies.filter(m => {
@@ -184,6 +213,7 @@ export default function Home({ movies: initial }) {
             <img key={`bg-${hero.id}`} src={hero.poster_url} alt="" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-top hero-fade"
               style={{ filter: 'blur(28px) brightness(0.45)', transform: 'scale(1.15)' }} />
+            {trailerOn && heroTrailer && <HeroTrailer key={heroTrailer} videoId={heroTrailer} />}
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0d0d0f 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
             <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #0d0d0f, transparent)' }} />
 
