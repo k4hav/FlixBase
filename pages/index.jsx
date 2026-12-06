@@ -112,7 +112,21 @@ export default function Home({ movies: initial }) {
   // Reset to page 1 when filter or search changes
   useEffect(() => { setPage(1); }, [query, filter]);
 
-  const hero = movies.find(m => m.featured && m.poster_url) || movies.find(m => m.poster_url);
+  // 4 billboard titles: featured ones first, then the newest with a poster
+  const heroes = (() => {
+    const withArt = movies.filter(m => m.poster_url);
+    const picked = withArt.filter(m => m.featured);
+    withArt.forEach(m => { if (picked.length < 4 && !picked.includes(m)) picked.push(m); });
+    return picked.slice(0, 4);
+  })();
+  const [hi, setHi] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (heroes.length < 2 || paused) return;
+    const t = setInterval(() => setHi(i => (i + 1) % heroes.length), 6000);
+    return () => clearInterval(t);
+  }, [heroes.length, paused]);
+  const hero = heroes[hi % Math.max(heroes.length, 1)];
   const types = ['All', 'Movie', 'Series', 'Anime', 'Documentary'];
 
   const filtered = movies.filter(m => {
@@ -160,18 +174,15 @@ export default function Home({ movies: initial }) {
 
         {/* ══ BILLBOARD ══ */}
         {hero ? (
-          <section className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px]" style={{ minHeight: 'min(66vh, 560px)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
-            <img src={hero.poster_url} alt="" aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-top"
+          <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px]" style={{ minHeight: 'min(66vh, 560px)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+            <img key={`bg-${hero.id}`} src={hero.poster_url} alt="" aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-top hero-fade"
               style={{ filter: 'blur(28px) brightness(0.45)', transform: 'scale(1.15)' }} />
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0d0d0f 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
             <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #0d0d0f, transparent)' }} />
 
-            <div className="relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-14 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
+            <div key={hero.id} className="hero-fade relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-14 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
               <div className="max-w-xl">
-                <p className="text-[12px] font-semibold mb-3 flex items-center gap-2" style={{ color: '#d2d2d2' }}>
-                  {hero.type === 'Series' ? 'Series' : hero.type || 'Movie'}
-                </p>
                 <h1 className="font-brand text-4xl sm:text-6xl leading-[1.02] text-white mb-4">{hero.title}</h1>
                 <div className="flex items-center gap-3 text-[13px] mb-4" style={{ color: '#d2d2d2' }}>
                   {hero.rating && <span className="font-semibold" style={{ color: '#46d369' }}>{hero.rating} rating</span>}
@@ -208,6 +219,15 @@ export default function Home({ movies: initial }) {
                   style={{ width: 240, aspectRatio: '2/3', boxShadow: '0 20px 60px rgba(0,0,0,0.7)' }} />
               </Link>
             </div>
+            {heroes.length > 1 && (
+              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                {heroes.map((h, i) => (
+                  <button key={h.id} type="button" aria-label={`Show ${h.title}`} onClick={() => setHi(i)}
+                    className="h-1.5 rounded-full transition-all"
+                    style={{ width: i === hi % heroes.length ? 22 : 6, background: i === hi % heroes.length ? '#fff' : 'rgba(255,255,255,0.35)' }} />
+                ))}
+              </div>
+            )}
           </section>
         ) : (
           <section className="relative px-4 pt-32 pb-12 text-center">
@@ -247,10 +267,6 @@ export default function Home({ movies: initial }) {
             <Download size={13} style={{ color: '#e50914' }} />
             <span className="section-tag">{filter === 'All' ? 'All Titles' : filter}</span>
             <div className="flex-1 divider-soft" />
-            <span className="text-[11px]" style={{ color: '#808080' }}>
-              {filtered.length} titles
-              {totalPages > 1 && <span style={{ color: '#595959' }}> · page {page}/{totalPages}</span>}
-            </span>
           </div>
 
           {/* Loading skeletons */}

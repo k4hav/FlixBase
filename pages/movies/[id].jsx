@@ -5,11 +5,27 @@ import Head from 'next/head';
 import { getMovies, getMovieById } from '../../lib/supabase';
 import CinematicBackground from '../../components/CinematicBackground';
 import VideoPlayer from '../../components/VideoPlayer';
+import EpisodeList from '../../components/EpisodeList';
 import { isEmbedConfigured, isSeriesType, needsTmdbId, resolveImdbId, resolveTmdbId } from '../../lib/embed';
 import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
 
 export default function MovieDetail({ movie, imdbId, tmdbId }) {
-  
+  const isSeries = isSeriesType(movie?.type);
+  const canWatch = Boolean(movie) && isEmbedConfigured(isSeries, { imdbId, tmdbId });
+  const [seasons, setSeasons] = useState([]);
+  const [cur, setCur] = useState({ season:1, episode:1 });
+  const [jump, setJump] = useState(null);
+  const [viewSeason, setViewSeason] = useState(1);
+  useEffect(() => { setViewSeason(cur.season); }, [cur.season]);
+
+  // real season / episode counts from Trakt (only for series)
+  useEffect(() => {
+    if (!isSeries || !imdbId) return;
+    let off = false;
+    fetch(`/api/series?imdb=${imdbId}`).then(r => r.ok ? r.json() : null)
+      .then(d => { if (!off && d?.seasons?.length) setSeasons(d.seasons); }).catch(() => {});
+    return () => { off = true; };
+  }, [isSeries, imdbId]);
 
   if (!movie) return (
     <div className="min-h-screen flex items-center justify-center bg-deep">
@@ -175,21 +191,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
     </Link>
     </motion.div>
 
-    {/* ── PLAYER FIRST ── */}
-    {isEmbedConfigured(isSeriesType(movie.type), { imdbId, tmdbId }) && (
-      <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="mb-12">
-        <VideoPlayer
-          movieId={movie.id}
-          title={movie.title}
-          posterUrl={movie.poster_url}
-          imdbId={imdbId}
-          tmdbId={tmdbId}
-          isSeries={isSeriesType(movie.type)}
-        />
-      </motion.div>
-    )}
-
-    <div className="flex flex-col md:flex-row gap-8 lg:gap-12">
+    <div id="player-top" className="flex flex-col md:flex-row gap-8 lg:gap-12">
     {/* Poster */}
     <motion.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6 }}
     className="flex-shrink-0 w-full md:w-52">
@@ -228,8 +230,26 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
       </motion.div>
 
 
-      {/* Info */}
-      <div className="flex-1 min-w-0">
+      {/* Player, beside the poster */}
+      {canWatch && (
+        <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="flex-1 min-w-0">
+          <VideoPlayer
+            movieId={movie.id}
+            title={movie.title}
+            posterUrl={movie.poster_url}
+            imdbId={imdbId}
+            tmdbId={tmdbId}
+            isSeries={isSeries}
+            seasons={isSeries && seasons.length ? seasons.map(x => x.episodes) : null}
+            jump={jump}
+            onSelect={(s, e) => setCur({ season:s, episode:e })}
+          />
+        </motion.div>
+      )}
+    </div>
+
+      {/* Details below */}
+      <div className="mt-10">
       <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}>
       {movie.featured && <span className="inline-block mb-3 badge badge-gold">Featured</span>}
       <h1 className="font-cinzel font-semibold leading-tight mb-3"
@@ -486,8 +506,15 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
   </motion.a>
 </motion.div>
           </div>
-          </div>
 
+          {isSeries && seasons.length > 0 && (
+            <EpisodeList
+              imdbId={imdbId} tmdbId={tmdbId} posterUrl={movie.poster_url}
+              seasons={seasons} season={viewSeason} playingSeason={cur.season} episode={cur.episode}
+              onSeason={setViewSeason}
+              onPlay={(sn, ep) => { setJump({ season:sn, episode:ep, n:Date.now() }); document.getElementById('player-top')?.scrollIntoView({ behavior:'smooth', block:'center' }); }}
+            />
+          )}
           </div>
           </div>
   );
