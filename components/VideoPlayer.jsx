@@ -292,7 +292,7 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
 
   return (
     <div className="vp-root">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <div className="vp-head">
         <span className="vp-name">{title}</span>

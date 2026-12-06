@@ -11,7 +11,7 @@
   --gold2:   #ff4d55;
   --gold3:   #ff8a90;
   --amber:   #b20710;
-  --bg:      #141414;
+  --bg:      #0d0d0f;
   --bg2:     #181818;
   --bg3:     #1f1f1f;
   --bg4:     #2a2a2a;
@@ -32,7 +32,8 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
@@ -42,7 +43,7 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
 /* ── Background ── */
-.bg-deep { background: #141414; }
+.bg-deep { background: #0d0d0f; }
 
 /* ── Glass card ── */
 .glass-card {
@@ -117,10 +118,8 @@ body {
 
 /* ── Section header ── */
 .section-tag {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.6rem; font-weight: 600;
-  letter-spacing: 4px; text-transform: uppercase;
-  color: var(--gold);
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: #a1a1a6;
 }
 
 /* ── Movie card ── */
@@ -157,3 +156,9 @@ body {
 .page-wrapper { min-height: 100vh; }
 
 .badge-purple { background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.25); color: #c4a1f7; }
+
+/* Apple-style surfaces */
+.glass { background: rgba(28,28,30,0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.08); }
+.badge { letter-spacing: 0.2px; text-transform: none; font-size: 0.7rem; border-radius: 999px; padding: 3px 10px; }
+:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

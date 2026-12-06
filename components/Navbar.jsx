@@ -28,9 +28,12 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: solid ? '#141414' : 'linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0))',
+        background: solid ? 'rgba(13,13,15,0.72)' : 'linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0))',
+        backdropFilter: solid ? 'blur(24px) saturate(180%)' : 'none',
+        WebkitBackdropFilter: solid ? 'blur(24px) saturate(180%)' : 'none',
+        borderBottom: solid ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
       }}
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -39,13 +42,13 @@ export default function Navbar() {
             FLIX<span style={{ color: '#e50914' }}>BASE</span>
           </Link>
 
-          <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto hide-scroll">
+          <div className="flex items-center gap-1 overflow-x-auto hide-scroll p-1 rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
             {LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className="text-[13px] whitespace-nowrap transition-colors"
-                style={{ color: isActive(href) ? '#fff' : '#b3b3b3', fontWeight: isActive(href) ? 600 : 400 }}
+                className="text-[13px] whitespace-nowrap transition-colors px-3.5 py-1.5 rounded-full"
+                style={{ color: isActive(href) ? '#fff' : '#a1a1a6', background: isActive(href) ? 'rgba(255,255,255,0.14)' : 'transparent', fontWeight: 500 }}
               >
                 {label}
               </Link>

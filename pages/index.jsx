@@ -160,17 +160,16 @@ export default function Home({ movies: initial }) {
 
         {/* ══ BILLBOARD ══ */}
         {hero ? (
-          <section className="relative w-full overflow-hidden" style={{ minHeight: 'min(70vh, 600px)' }}>
+          <section className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px]" style={{ minHeight: 'min(66vh, 560px)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
             <img src={hero.poster_url} alt="" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-top"
               style={{ filter: 'blur(28px) brightness(0.45)', transform: 'scale(1.15)' }} />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #141414 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
-            <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #141414, transparent)' }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0d0d0f 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
+            <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #0d0d0f, transparent)' }} />
 
-            <div className="relative max-w-[1400px] mx-auto px-4 sm:px-8 pt-28 pb-20 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(70vh, 600px)' }}>
+            <div className="relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-14 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
               <div className="max-w-xl">
                 <p className="text-[12px] font-semibold mb-3 flex items-center gap-2" style={{ color: '#d2d2d2' }}>
-                  <span className="font-brand text-base" style={{ color: '#e50914' }}>G</span>
                   {hero.type === 'Series' ? 'Series' : hero.type || 'Movie'}
                 </p>
                 <h1 className="font-brand text-4xl sm:text-6xl leading-[1.02] text-white mb-4">{hero.title}</h1>
@@ -187,17 +186,17 @@ export default function Home({ movies: initial }) {
                 )}
                 <div className="flex items-center gap-3">
                   <Link href={`/movies/${hero.id}`}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded text-[15px] font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold transition-colors"
                     style={{ background: '#fff', color: '#000' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.75)'}
                     onMouseLeave={e => e.currentTarget.style.background = '#fff'}>
                     <Play size={18} fill="#000" /> Play
                   </Link>
                   <button type="button" onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded text-[15px] font-semibold text-white transition-colors"
-                    style={{ background: 'rgba(109,109,110,0.7)' }}
-                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(109,109,110,0.45)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'rgba(109,109,110,0.7)'}>
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold text-white transition-colors"
+                    style={{ background: 'rgba(255,255,255,0.16)' }}
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.24)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.16)'}>
                     <Info size={18} /> Browse all
                   </button>
                 </div>
@@ -205,7 +204,7 @@ export default function Home({ movies: initial }) {
 
               <Link href={`/movies/${hero.id}`} className="hidden md:block flex-shrink-0">
                 <img src={hero.poster_url} alt={hero.title}
-                  className="rounded-md object-cover"
+                  className="rounded-2xl object-cover"
                   style={{ width: 240, aspectRatio: '2/3', boxShadow: '0 20px 60px rgba(0,0,0,0.7)' }} />
               </Link>
             </div>
@@ -218,7 +217,7 @@ export default function Home({ movies: initial }) {
         )}
 
         {/* ══ SEARCH + FILTERS ══ */}
-        <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 -mt-6 mb-6">
+        <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 mt-8 mb-6">
           <div className="max-w-xl mb-4">
             <SearchBar value={query} onChange={setQuery} onClear={() => setQuery('')} />
           </div>
@@ -286,11 +285,9 @@ export default function Home({ movies: initial }) {
           {/* Movie Grid */}
           {!loading && !noResult && (
             <>
-              <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 mb-10">
-                <AnimatePresence>
-                  {paginated.map((m, i) => <MovieCard key={m.id} movie={m} index={i} />)}
-                </AnimatePresence>
-              </motion.div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 mb-10">
+                {paginated.map((m, i) => <MovieCard key={m.id} movie={m} index={i} />)}
+              </div>
 
               {query.trim().length >= 2 && <AddTitlePrompt compact onOpen={() => setAddOpen(true)} />}
 
