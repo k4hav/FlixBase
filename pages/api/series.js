@@ -3,9 +3,30 @@ import { hasTraktKey, traktGet } from '../../lib/trakt';
 // GET /api/series?imdb=tt0123456            -> { seasons: [{ number, episodes }] }
 // GET /api/series?imdb=tt0123456&season=2   -> { episodes: [{ number, title, overview, runtime, aired, image }] }
 // &tmdb=<id> (optional) adds episode stills when TMDB_API_KEY is set on the server.
+// Streaming servers number seasons the way TMDB does, and Trakt sometimes groups a show differently
+// (Money Heist has 3 seasons on Trakt, 5 on TMDB). So TMDB is used first when TMDB_API_KEY is set; Trakt is the fallback.
+async function tmdbGet(path, params = {}) {
+  const key = (process.env.TMDB_API_KEY || '').trim();
+  if (!key) return null;
+  const url = new URL('https://api.themoviedb.org/3' + path);
+  const headers = { accept: 'application/json' };
+  if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
+  else url.searchParams.set('api_key', key);
+  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
+  const r = await fetch(url.toString(), { headers, signal: AbortSignal.timeout(6000) });
+  if (!r.ok) return null;
+  return r.json();
+}
+
+async function tmdbShowId(imdb, given) {
+  if (given) return given;
+  const j = await tmdbGet(`/find/${imdb}`, { external_source: 'imdb_id' });
+  return j?.tv_results?.[0]?.id || null;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  if (!hasTraktKey()) return res.status(503).json({ error: 'Episode details are not set up yet.' });
+  if (!hasTraktKey() && !process.env.TMDB_API_KEY) return res.status(503).json({ error: 'Episode details are not set up yet.' });
 
   const imdb = String(req.query.imdb || '');
   if (!/^tt\d{5,12}$/.test(imdb)) return res.status(400).json({ error: 'Invalid id.' });
@@ -14,6 +35,35 @@ export default async function handler(req, res) {
 
   try {
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
+    // 1) TMDB (matches the player's numbering)
+    try {
+      const tid = await tmdbShowId(imdb, parseInt(req.query.tmdb, 10) || null);
+      if (tid) {
+        if (season === null) {
+          const j = await tmdbGet(`/tv/${tid}`);
+          const seasons = (j?.seasons || []).filter((x) => x.season_number > 0 && x.episode_count > 0)
+            .map((x) => ({ number: x.season_number, episodes: x.episode_count }));
+          if (seasons.length) return res.status(200).json({ seasons });
+        } else {
+          const j = await tmdbGet(`/tv/${tid}/season/${season}`);
+          if (j?.episodes?.length) {
+            return res.status(200).json({
+              episodes: j.episodes.map((e) => ({
+                number: e.episode_number,
+                title: e.name || `Episode ${e.episode_number}`,
+                overview: e.overview ? e.overview.slice(0, 280) : '',
+                runtime: e.runtime || null,
+                aired: e.air_date || null,
+                image: e.still_path ? `https://image.tmdb.org/t/p/w300${e.still_path}` : null,
+              })),
+            });
+          }
+        }
+      }
+    } catch { /* fall back to Trakt */ }
+
+    // 2) Trakt
 
     if (season === null) {
       const raw = await traktGet(`/shows/${imdb}/seasons`, { extended: 'full' });
