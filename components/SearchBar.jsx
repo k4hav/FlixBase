@@ -8,18 +8,18 @@ export default function SearchBar({ value, onChange, onClear, placeholder = 'Tit
   return (
     <div className="relative">
       <motion.div
-        animate={{ boxShadow: focused ? '0 0 0 1.5px rgba(229,9,20,0.3), 0 4px 20px rgba(0,0,0,0.3)' : '0 0 0 1px rgba(255,255,255,0.07)' }}
-        className="flex items-center gap-2.5 px-4 py-2.5 rounded"
-        style={{ background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(255,255,255,0.35)' }}
+        animate={{ boxShadow: focused ? '0 0 0 3px rgba(255,255,255,0.14)' : '0 0 0 0 rgba(255,255,255,0)' }}
+        className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
+        style={{ background: 'rgba(255,255,255,0.08)', border: focused ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(255,255,255,0.1)' }}
       >
-        <motion.div animate={{ color: focused ? '#e50914' : '#808080' }} transition={{ duration: 0.15 }}>
+        <motion.div animate={{ color: focused ? '#f5f5f7' : '#8e8e93' }} transition={{ duration: 0.15 }}>
           <Search size={16} />
         </motion.div>
         <input ref={inputRef} type="text" value={value}
           onChange={e => onChange(e.target.value)}
           onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
           placeholder={placeholder}
-          className="flex-1 bg-transparent outline-none text-sm"
+          className="flex-1 bg-transparent text-sm search-input"
           style={{ color: '#f5f5f5', fontFamily: 'Inter, sans-serif' }}
         />
         <AnimatePresence>
@@ -35,11 +35,6 @@ export default function SearchBar({ value, onChange, onClear, placeholder = 'Tit
           )}
         </AnimatePresence>
       </motion.div>
-      <motion.div animate={{ scaleX: focused ? 1 : 0, opacity: focused ? 1 : 0 }}
-        transition={{ duration: 0.25 }}
-        className="absolute bottom-0 left-4 right-4 h-px origin-left pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, #e50914, #ff4d55, #e50914)' }}
-      />
     </div>
   );
 }

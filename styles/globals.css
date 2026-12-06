@@ -160,5 +160,9 @@ body {
 /* Apple-style surfaces */
 .glass { background: rgba(28,28,30,0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.08); }
 .badge { letter-spacing: 0.2px; text-transform: none; font-size: 0.7rem; border-radius: 999px; padding: 3px 10px; }
-:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 2px; }
+:focus-visible:not(input):not(textarea):not(select) { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 2px; }
+input:focus, input:focus-visible, textarea:focus-visible { outline: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+@keyframes hero-in { from { opacity: 0; } to { opacity: 1; } }
+.hero-fade { animation: hero-in 0.8s ease both; }

@@ -104,7 +104,7 @@ export default function VideoPlayer(props) {
   return <Player key={String(props.movieId)} {...props} />;
 }
 
-function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false }) {
+function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, seasons = null, jump = null, onSelect = null }) {
   const servers = useMemo(() => getServers(isSeries, { imdbId, tmdbId }), [isSeries, imdbId, tmdbId]);
   const allServers = useMemo(() => getServers(isSeries), [isSeries]);
   const hasLang = useMemo(() => templateSupports(servers, 'lang'), [servers]);
@@ -241,9 +241,31 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
     else frameRef.current?.requestFullscreen?.().catch(() => {});
   };
 
+  // an episode picked from the list below the player
+  const pendingStart = useRef(false);
+  const lastJump = useRef(0);
+  useEffect(() => {
+    if (!jump || !jump.n || jump.n === lastJump.current) return;
+    lastJump.current = jump.n;
+    const s = clamp(jump.season), e = clamp(jump.episode);
+    if (s === optsRef.current.season && e === optsRef.current.episode) {
+      if (phaseRef.current === 'idle') start();
+      return;
+    }
+    if (phaseRef.current === 'idle') pendingStart.current = true;
+    go(s, e);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jump]);
+
+  // report the current episode to the page
+  useEffect(() => { if (isSeries && onSelect) onSelect(season, episode); }, [season, episode]);
+
   // episode changed: reconnect on the same server
   useEffect(() => {
-    if (phaseRef.current === 'idle') return;
+    if (phaseRef.current === 'idle') {
+      if (pendingStart.current) { pendingStart.current = false; connect(activeRef.current, {}, false); }
+      return;
+    }
     connect(activeRef.current, {}, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [season, episode]);
@@ -276,8 +298,8 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false })
   const cur = servers[active] || servers[0];
 
   // options for the selects
-  const seasonMax = Math.max(20, season);
-  const episodeMax = Math.max(50, episode);
+  const seasonMax = Array.isArray(seasons) && seasons.length ? Math.max(seasons.length, season) : Math.max(20, season);
+  const episodeMax = Array.isArray(seasons) && seasons[season - 1] ? Math.max(seasons[season - 1], episode) : Math.max(50, episode);
   const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
   // diagnostics (?playerdebug=1)
