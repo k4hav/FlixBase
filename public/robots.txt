@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /collection
 
 Sitemap: https://flix-base.vercel.app/sitemap.xml

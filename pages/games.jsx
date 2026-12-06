@@ -30,6 +30,8 @@ export default function Games() {
     <div className="min-h-screen bg-deep">
       <Head>
         <title>Games & Modded Apps — FlixBase</title>
+        <meta name="description" content="Browse games and modded apps on FlixBase with download links and details." />
+        <link rel="canonical" href="https://flix-base.vercel.app/games" />
       </Head>
       <CinematicBackground />
 

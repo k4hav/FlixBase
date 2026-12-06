@@ -160,14 +160,19 @@ export default function Home({ movies: initial }) {
   return (
     <>
       <Head>
-        
-      <title>FlixBase: Free Movie Download Website | Watch Movies Online Free | Bollywood Hollywood Hindi</title>
-       <meta name="description" content="FlixBase is the best free movie website to download and watch Bollywood, Hollywood, Hindi dubbed movies, web series and anime. Get 4K, 1080p, 720p free download links. No subscription needed." />
-        <meta property="og:title" content="FlixBase — Discover movies, series & anime" />
-        <meta property="og:description" content="Discover movies, web series & anime. Find download links and build your collection." />
+        <title>FlixBase — Watch Movies, Web Series & Anime Online Free</title>
+        <meta name="description" content="Watch and download Hindi, Bollywood and Hollywood movies, web series and anime in HD on FlixBase. Search any title and add the ones you can't find." />
+        <link rel="canonical" href="https://flix-base.vercel.app/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="FlixBase" />
+        <meta property="og:title" content="FlixBase — Watch Movies, Web Series & Anime Online Free" />
+        <meta property="og:description" content="Hindi, Bollywood and Hollywood movies, web series and anime in HD. Search, watch and build your list." />
+        <meta property="og:url" content="https://flix-base.vercel.app/" />
+        <meta property="og:image" content="https://flix-base.vercel.app/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="google-site-verification" content="4R4CtipfBA-100wi1HYBeuWjzYxL5I_hYzQlkjIh9q0" />
-        <link rel="canonical" href="https://flix-base.vercel.app" />
       </Head>
+      <h1 className="sr-only">FlixBase — watch movies, web series and anime online free</h1>
 
       <div className="min-h-screen bg-deep">
         <CinematicBackground />
@@ -183,7 +188,7 @@ export default function Home({ movies: initial }) {
 
             <div key={hero.id} className="hero-fade relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-14 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
               <div className="max-w-xl">
-                <h1 className="font-brand text-4xl sm:text-6xl leading-[1.02] text-white mb-4">{hero.title}</h1>
+                <h2 className="font-brand text-4xl sm:text-6xl leading-[1.02] text-white mb-4">{hero.title}</h2>
                 <div className="flex items-center gap-3 text-[13px] mb-4" style={{ color: '#d2d2d2' }}>
                   {hero.rating && <span className="font-semibold" style={{ color: '#46d369' }}>{hero.rating} rating</span>}
                   {hero.year && <span>{hero.year}</span>}
@@ -231,7 +236,7 @@ export default function Home({ movies: initial }) {
           </section>
         ) : (
           <section className="relative px-4 pt-32 pb-12 text-center">
-            <h1 className="font-brand text-5xl sm:text-7xl text-white">FLIX<span style={{ color: '#e50914' }}>BASE</span></h1>
+            <p className="font-brand text-5xl sm:text-7xl text-white">FLIX<span style={{ color: '#e50914' }}>BASE</span></p>
             <p className="text-sm mt-3" style={{ color: '#a3a3a3' }}>Movies, series and anime in one place.</p>
           </section>
         )}

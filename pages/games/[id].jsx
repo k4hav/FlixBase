@@ -26,6 +26,8 @@ export default function GameDetail({ game }) {
     <div className="min-h-screen bg-deep">
       <Head>
         <title>{game.title} — FlixBase Games</title>
+        <meta name="description" content={`Download ${game.title} on FlixBase. ${String(game.description || '').slice(0, 120)}`} />
+        <link rel="canonical" href={`https://flix-base.vercel.app/games/${game.id}`} />
         <meta name="description" content={game.overview || `Download ${game.title} for free on FlixBase`} />
       </Head>
       <CinematicBackground />

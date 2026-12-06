@@ -71,7 +71,7 @@ export default function Support() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Support Us — FlixBase</title></Head>
+      <Head><title>Support Us — FlixBase</title><meta name="description" content="Help keep FlixBase free and running. See how you can support the project." /><link rel="canonical" href="https://flix-base.vercel.app/support" /></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">
