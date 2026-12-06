@@ -14,6 +14,8 @@ export default function Live() {
     <div className="min-h-screen bg-deep">
       <Head>
         <title>Live Matches — FlixBase</title>
+        <meta name="description" content="Watch live sports matches on FlixBase." />
+        <link rel="canonical" href="https://flix-base.vercel.app/live" />
         <meta name="description" content="Watch live Sports Event on FlixBase" />
       </Head>
       <CinematicBackground />

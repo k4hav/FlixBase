@@ -6,10 +6,12 @@ import { getMovies, getMovieById } from '../../lib/supabase';
 import CinematicBackground from '../../components/CinematicBackground';
 import VideoPlayer from '../../components/VideoPlayer';
 import EpisodeList from '../../components/EpisodeList';
+import MovieCard from '../../components/MovieCard';
+import { SITE, clip, titleJsonLd } from '../../lib/seo';
 import { isEmbedConfigured, isSeriesType, needsTmdbId, resolveImdbId, resolveTmdbId } from '../../lib/embed';
 import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
 
-export default function MovieDetail({ movie, imdbId, tmdbId }) {
+export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
   const isSeries = isSeriesType(movie?.type);
   const canWatch = Boolean(movie) && isEmbedConfigured(isSeries, { imdbId, tmdbId });
   const [seasons, setSeasons] = useState([]);
@@ -43,13 +45,21 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
   return (
     <div className="min-h-screen bg-deep">
     <Head>
-   <title>{movie.title} {movie.year || ''} Free Download — Watch {movie.language || 'Hindi'} {movie.type || 'Movie'} Online | FlixBase</title>
-<meta name="keywords" content={`${movie.title} download, ${movie.title} free download, ${movie.title} ${movie.year || ''} download, watch ${movie.title} online free, ${movie.title} ${movie.language || 'hindi'} download, ${movie.title} 1080p download, ${movie.title} 4k download, ${movie.title} 720p, ${movie.genre || ''} movies download free`} />
-    <meta name="description" content={`Download ${movie.title} ${movie.year || ''} in 4K, 1080p, 720p. ${movie.overview || `Watch ${movie.title} online or download for free on FlixBase.`}`} />
-    <meta name="keywords" content={`${movie.title} download, ${movie.title} ${movie.year || ''}, ${movie.title} ${movie.language || 'hindi'}, ${movie.title} 1080p, ${movie.title} 4k, ${movie.genre || ''} movies download`} />
-    <meta property="og:title" content={movie.title + ' — FlixBase'} />
-    <meta property="og:description" content={movie.overview || 'Watch and download on FlixBase'} />
-    {movie.poster_url && <meta property="og:image" content={movie.poster_url} />}
+      <title>{`${movie.title}${movie.year ? ` (${movie.year})` : ''} — Watch Online Free | FlixBase`}</title>
+      <meta name="description" content={clip(`Watch ${movie.title}${movie.year ? ` (${movie.year})` : ''} online free${movie.language ? ` in ${movie.language}` : ''}. ${movie.overview || ''}`, 158)} />
+      <link rel="canonical" href={`${SITE}/movies/${movie.id}`} />
+      <meta property="og:type" content={isSeries ? 'video.tv_show' : 'video.movie'} />
+      <meta property="og:site_name" content="FlixBase" />
+      <meta property="og:title" content={`${movie.title}${movie.year ? ` (${movie.year})` : ''} — FlixBase`} />
+      <meta property="og:description" content={clip(movie.overview || `Watch ${movie.title} online on FlixBase.`, 200)} />
+      <meta property="og:url" content={`${SITE}/movies/${movie.id}`} />
+      {movie.poster_url && <meta property="og:image" content={movie.poster_url} />}
+      <meta name="twitter:card" content={movie.poster_url ? 'summary_large_image' : 'summary'} />
+      <meta name="twitter:title" content={`${movie.title} — FlixBase`} />
+      {movie.poster_url && <meta name="twitter:image" content={movie.poster_url} />}
+      {titleJsonLd(movie, imdbId).map((ld, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      ))}
     </Head>
 
     {/* Download button styles — spinning light border + spotlight + 3D tilt */}
@@ -515,6 +525,15 @@ export default function MovieDetail({ movie, imdbId, tmdbId }) {
               onPlay={(sn, ep) => { setJump({ season:sn, episode:ep, n:Date.now() }); document.getElementById('player-top')?.scrollIntoView({ behavior:'smooth', block:'center' }); }}
             />
           )}
+
+          {related.length > 0 && (
+            <section className="mt-14" aria-label="More like this">
+              <h2 className="text-xl font-semibold text-white mb-4">More like this</h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-6">
+                {related.map((m) => <MovieCard key={m.id} movie={m} />)}
+              </div>
+            </section>
+          )}
           </div>
           </div>
   );
@@ -534,6 +553,15 @@ export async function getStaticProps({ params }) {
     const imdbId = (await resolveImdbId(movie)) || null;
     // TMDB id from the DB (tmdb_id column) or, if TMDB_API_KEY is set, looked up from the IMDb id
     const tmdbId = needsTmdbId(isSeriesType(movie.type)) ? (await resolveTmdbId(movie, imdbId)) || null : null;
-    return { props:{ movie, imdbId, tmdbId }, revalidate:60 };
+    // internal links: same-genre titles first, then the same type
+    let related = [];
+    try {
+      const all = (await getMovies()).filter(m => m.id !== movie.id && m.poster_url);
+      const g = String(movie.genre || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+      const score = (m) => g.filter(x => String(m.genre || '').toLowerCase().includes(x)).length * 2 + (m.type === movie.type ? 1 : 0);
+      related = all.map(m => [score(m), m]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 12)
+        .map(([, m]) => ({ id:m.id, title:m.title, year:m.year || null, type:m.type || null, language:m.language || null, rating:m.rating || null, poster_url:m.poster_url }));
+    } catch {}
+    return { props:{ movie, imdbId, tmdbId, related }, revalidate:60 };
   } catch { return { notFound:true }; }
 }

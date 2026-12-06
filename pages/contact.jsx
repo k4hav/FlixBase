@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Contact Us — FlixBase</title></Head>
+      <Head><title>Contact Us — FlixBase</title><meta name="description" content="Contact the FlixBase team for requests, feedback or copyright questions." /><link rel="canonical" href="https://flix-base.vercel.app/contact" /></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">
