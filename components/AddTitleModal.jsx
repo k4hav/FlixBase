@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { Search, X, Plus, Check, Loader2 } from 'lucide-react';
 
-// Search the movie database (through our own API, so no key is exposed) and add a title to FlixBase.
+// Search the movie database (through our own API, so no key is exposed) and add a title to GetFlix.
 export default function AddTitleModal({ open, initialQuery = '', onClose, onAdded }) {
   const [q, setQ] = useState(initialQuery);
   const [results, setResults] = useState([]);
@@ -86,12 +86,12 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
             initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full max-w-xl max-h-[88vh] flex flex-col rounded-2xl overflow-hidden mt-10 sm:mt-0"
-            style={{ background: 'rgba(14,14,24,0.97)', border: '1px solid rgba(201,168,76,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)' }}>
+            style={{ background: 'rgba(14,14,24,0.97)', border: '1px solid rgba(229,9,20,0.2)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)' }}>
 
             <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-3">
               <div>
                 <h2 className="text-base font-medium" style={{ color: '#f0ece0' }}>Add a movie or series</h2>
-                <p className="text-xs mt-1" style={{ color: '#7a7a6a' }}>Search by name, then add it to FlixBase. It goes live right away.</p>
+                <p className="text-xs mt-1" style={{ color: '#7a7a6a' }}>Search by name, then add it to GetFlix. It goes live right away.</p>
               </div>
               <button type="button" onClick={close} aria-label="Close"
                 className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -107,7 +107,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
                 <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} maxLength={100}
                   placeholder="Movie or series name" aria-label="Movie or series name"
                   className="flex-1 bg-transparent outline-none text-sm" style={{ color: '#f0ece0' }} />
-                {searching && <Loader2 size={15} className="animate-spin" style={{ color: '#c9a84c' }} />}
+                {searching && <Loader2 size={15} className="animate-spin" style={{ color: '#e50914' }} />}
               </div>
             </div>
 
@@ -115,7 +115,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
               {added > 0 && (
                 <div className="mb-3 px-3.5 py-3 rounded-xl text-xs leading-relaxed"
                   style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', color: '#6ee7b7' }}>
-                  Done. Your title is saved to the FlixBase database. Refresh the site in a few seconds to see it.
+                  Done. Your title is saved to the GetFlix database. Refresh the site in a few seconds to see it.
                 </div>
               )}
 
@@ -128,7 +128,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
               )}
 
               {!error && q.trim().length < 2 && (
-                <p className="text-xs py-8 text-center" style={{ color: '#6a6a5a' }}>Type at least 2 letters to search.</p>
+                <p className="text-xs py-8 text-center" style={{ color: '#808080' }}>Type at least 2 letters to search.</p>
               )}
 
               <ul className="space-y-2">
@@ -143,7 +143,7 @@ export default function AddTitleModal({ open, initialQuery = '', onClose, onAdde
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-medium" style={{ color: '#f0ece0' }}>{it.title}</span>
                           {it.year && <span className="text-xs" style={{ color: '#7a7a6a' }}>{it.year}</span>}
-                          <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'rgba(201,168,76,0.12)', color: '#c9a84c' }}>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'rgba(229,9,20,0.12)', color: '#e50914' }}>
                             {it.kind === 'movie' ? 'Movie' : 'Series'}
                           </span>
                           {it.rating && <span className="text-[10px]" style={{ color: '#9a9a8a' }}>★ {it.rating}</span>}

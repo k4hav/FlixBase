@@ -1,109 +1,73 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Film, Heart, Gamepad2, Home, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Bookmark } from 'lucide-react';
 import { useCollection } from '../hooks/useCollection';
+
+const LINKS = [
+  { href: '/',        label: 'Home'    },
+  { href: '/games',   label: 'Games'   },
+  { href: '/live',    label: 'Live'    },
+  { href: '/contact', label: 'Contact' },
+  { href: '/support', label: 'Support' },
+];
 
 export default function Navbar() {
   const router = useRouter();
-  const { scrollY } = useScroll();
-  const bgO = useTransform(scrollY, [0, 60], [0, 1]);
   const { collection } = useCollection();
+  const [solid, setSolid] = useState(false);
 
- const links = [
-  { href: '/',         label: 'Explore',   icon: Home     },
-  { href: '/games',    label: 'Games',     icon: Gamepad2 },
-  { href: '/contact',  label: 'Contact',   icon: Mail     },
-  { href: '/support',  label: 'Support',   icon: Heart    },
-];
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isActive = (href) => (href === '/' ? router.pathname === '/' : router.pathname.startsWith(href));
+
   return (
-    <motion.nav className="fixed top-0 left-0 right-0 z-50">
-      <motion.div style={{ opacity: bgO }}
-        className="absolute inset-0"
-        style={{ background: 'rgba(8,8,18,0.92)', borderBottom: '1px solid rgba(201,168,76,0.08)', backdropFilter: 'blur(24px)' }}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-
-        {/* Logo icon only */}
-        <Link href="/">
-          <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }} className="relative cursor-pointer">
-           
-          
-            <div className="relative w-9 h-9 rounded-xl flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05))', border: '1px solid rgba(201,168,76,0.4)' }}>
-              <Film size={17} style={{ color: '#e8c87a' }} />
-            </div>
-          </motion.div>
-        </Link>
-
-        {/* Nav links */}
-       <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide max-w-[75vw] sm:max-w-none">
-          {links.map(({ href, label, icon: Icon }) => {
-            const active = router.pathname === href;
-            return (
-              <Link key={href} href={href}>
-                <motion.div
-                  whileHover={{ scale: 1.05, y: -1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all overflow-hidden"
-                  style={active ? {
-                    color: '#e8c87a',
-                    background: 'rgba(201,168,76,0.1)',
-                    border: '1px solid rgba(201,168,76,0.25)',
-                  } : {
-                    color: '#8a8778',
-                    border: '1px solid transparent',
-                  }}
-                >
-                  {active && (
-                    <motion.div className="absolute inset-0 pointer-events-none"
-                      style={{ background: 'linear-gradient(105deg,transparent 30%,rgba(201,168,76,0.1) 50%,transparent 70%)' }}
-                      animate={{ x: ['-100%', '200%'] }}
-                      transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut', repeatDelay: 2 }}
-                    />
-                  )}
-                  <Icon size={14} />
-                  <span className="hidden sm:block tracking-wide">{label}</span>
-                  {active && (
-                    <motion.div layoutId="nav-dot"
-                      className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                      style={{ background: '#c9a84c' }}
-                    />
-                  )}
-                </motion.div>
-              </Link>
-            );
-          })}
-
-          {/* Collection */}
-          <Link href="/collection">
-            <motion.div
-              whileHover={{ scale: 1.08, y: -1 }} whileTap={{ scale: 0.95 }}
-              className="relative flex items-center justify-center w-10 h-10 rounded-xl"
-              style={router.pathname === '/collection'
-                ? { background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.25)' }
-                : { border: '1px solid transparent' }
-              }
-            >
-              <motion.div
-                animate={collection.length > 0 ? { scale: [1, 1.25, 1] } : {}}
-                transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-              >
-                <Heart size={16} fill={collection.length > 0 ? '#c9a84c' : 'none'}
-                  style={{ color: collection.length > 0 ? '#c9a84c' : '#6a6a5a' }} />
-              </motion.div>
-              {collection.length > 0 && (
-                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center"
-                  style={{ background: '#c9a84c', color: '#0a0808' }}>
-                  {collection.length > 9 ? '9+' : collection.length}
-                </motion.span>
-              )}
-            </motion.div>
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+      style={{
+        background: solid ? '#141414' : 'linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0))',
+      }}
+    >
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6 sm:gap-9 min-w-0">
+          <Link href="/" className="font-brand text-[22px] sm:text-[26px] leading-none text-white select-none flex-shrink-0">
+            GET<span style={{ color: '#e50914' }}>FLIX</span>
           </Link>
+
+          <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto hide-scroll">
+            {LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-[13px] whitespace-nowrap transition-colors"
+                style={{ color: isActive(href) ? '#fff' : '#b3b3b3', fontWeight: isActive(href) ? 600 : 400 }}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
         </div>
+
+        <Link
+          href="/collection"
+          aria-label="My list"
+          className="relative flex items-center gap-2 text-[13px] flex-shrink-0 transition-colors"
+          style={{ color: isActive('/collection') ? '#fff' : '#b3b3b3' }}
+        >
+          <Bookmark size={18} fill={collection.length > 0 ? '#e50914' : 'none'} style={{ color: collection.length > 0 ? '#e50914' : 'currentColor' }} />
+          <span className="hidden sm:inline">My List</span>
+          {collection.length > 0 && (
+            <span className="text-[10px] font-bold px-1.5 py-px rounded-sm text-white" style={{ background: '#e50914' }}>
+              {collection.length > 9 ? '9+' : collection.length}
+            </span>
+          )}
+        </Link>
       </div>
-    </motion.nav>
+    </nav>
   );
 }

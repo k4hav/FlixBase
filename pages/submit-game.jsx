@@ -44,8 +44,8 @@ export default function SubmitGame() {
         <motion.div animate={{ scale:[1,1.15,1] }} transition={{ repeat:Infinity, duration:2 }}>
           <CheckCircle2 size={56} className="mx-auto mb-4" style={{ color:'#a78bfa' }} />
         </motion.div>
-        <h2 className="font-cinzel text-2xl mb-3" style={{ fontFamily:'Cinzel,serif', color:'#a78bfa' }}>Added!</h2>
-        <p className="text-sm mb-6" style={{ color:'#8a8778' }}>Your submission has been added successfully!</p>
+        <h2 className="font-cinzel text-2xl mb-3" style={{ fontFamily:'Outfit, sans-serif', color:'#a78bfa' }}>Added!</h2>
+        <p className="text-sm mb-6" style={{ color:'#a3a3a3' }}>Your submission has been added successfully!</p>
         <div className="flex gap-3 justify-center">
           <Link href="/games">
             <motion.div whileHover={{ scale:1.03 }} className="btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm">
@@ -63,7 +63,7 @@ export default function SubmitGame() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Add Game / Modded App — FlixBase</title></Head>
+      <Head><title>Add Game / Modded App — GetFlix</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-24">
@@ -72,9 +72,9 @@ export default function SubmitGame() {
         <motion.div initial={{ opacity:0, x:-14 }} animate={{ opacity:1, x:0 }} className="mb-6">
           <Link href="/games">
             <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-              style={{ color:'#6a6a5a' }}
+              style={{ color:'#808080' }}
               onMouseEnter={e=>e.currentTarget.style.color='#a78bfa'}
-              onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+              onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
               <ArrowLeft size={13} /> Back to Games
             </motion.div>
           </Link>
@@ -93,12 +93,12 @@ export default function SubmitGame() {
             </div>
           </div>
           <h1 className="font-cinzel font-bold text-2xl mb-2"
-            style={{ fontFamily:'Cinzel,serif',
+            style={{ fontFamily:'Outfit, sans-serif',
               background:'linear-gradient(135deg,#a78bfa,#4ade80)',
               WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
             Add Game / Modded App
           </h1>
-          <p className="text-xs" style={{ color:'#6a6a5a' }}>Share a game or modded app with the community</p>
+          <p className="text-xs" style={{ color:'#808080' }}>Share a game or modded app with the community</p>
           <div className="divider-gold w-20 mx-auto mt-3" />
         </motion.div>
 
@@ -109,7 +109,7 @@ export default function SubmitGame() {
 
           {/* Title */}
           <div>
-            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
+            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
               Title <span style={{ color:'#e05c3a' }}>*</span>
             </label>
             <input className={`input-dark w-full px-3 py-2 rounded-lg text-sm ${errors.title?'border-red-500/40':''}`}
@@ -121,7 +121,7 @@ export default function SubmitGame() {
           <div className="grid grid-cols-2 gap-3">
             {/* Type */}
             <div>
-              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>Type</label>
+              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>Type</label>
               <select className="input-dark w-full px-3 py-2 rounded-lg text-sm cursor-pointer"
                 value={form.type} onChange={e=>set('type',e.target.value)}
                 style={{ background:'rgba(255,255,255,0.03)' }}>
@@ -132,8 +132,8 @@ export default function SubmitGame() {
             </div>
             {/* Category */}
             <div>
-              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-                Category <span style={{ color:'#3a3a2a' }}>optional</span>
+              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+                Category <span style={{ color:'#404040' }}>optional</span>
               </label>
               <input className="input-dark w-full px-3 py-2 rounded-lg text-sm"
                 value={form.category} onChange={e=>set('category',e.target.value)}
@@ -143,16 +143,16 @@ export default function SubmitGame() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-                Version <span style={{ color:'#3a3a2a' }}>optional</span>
+              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+                Version <span style={{ color:'#404040' }}>optional</span>
               </label>
               <input className="input-dark w-full px-3 py-2 rounded-lg text-sm"
                 value={form.version} onChange={e=>set('version',e.target.value)}
                 placeholder="e.g. 2.1.0" />
             </div>
             <div>
-              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-                Rating <span style={{ color:'#3a3a2a' }}>optional</span>
+              <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+                Rating <span style={{ color:'#404040' }}>optional</span>
               </label>
               <input className="input-dark w-full px-3 py-2 rounded-lg text-sm"
                 value={form.rating} onChange={e=>set('rating',e.target.value)}
@@ -161,8 +161,8 @@ export default function SubmitGame() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-              Cover Image URL <span style={{ color:'#3a3a2a' }}>optional</span>
+            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+              Cover Image URL <span style={{ color:'#404040' }}>optional</span>
             </label>
             <input className="input-dark w-full px-3 py-2 rounded-lg text-sm"
               value={form.cover_url} onChange={e=>set('cover_url',e.target.value)}
@@ -178,8 +178,8 @@ export default function SubmitGame() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-              Description <span style={{ color:'#3a3a2a' }}>optional</span>
+            <label className="block text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+              Description <span style={{ color:'#404040' }}>optional</span>
             </label>
             <textarea className="input-dark w-full px-3 py-2 rounded-lg text-sm resize-none" rows={3}
               value={form.overview} onChange={e=>set('overview',e.target.value)}
@@ -190,8 +190,8 @@ export default function SubmitGame() {
           <div>
             <div className="flex items-center justify-between mb-3">
               <div>
-                <span className="text-[10px] font-medium tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>Download Links </span>
-                <span className="text-[10px]" style={{ color:'#3a3a2a' }}>optional</span>
+                <span className="text-[10px] font-medium tracking-[2px] uppercase" style={{ color:'#808080' }}>Download Links </span>
+                <span className="text-[10px]" style={{ color:'#404040' }}>optional</span>
               </div>
               <motion.button whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }} onClick={addLink}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium"
@@ -223,7 +223,7 @@ export default function SubmitGame() {
 
             {links.length === 0 && (
               <div className="text-center py-3 rounded-xl text-xs"
-                style={{ color:'#3a3a2a', border:'1px dashed rgba(139,92,246,0.15)' }}>
+                style={{ color:'#404040', border:'1px dashed rgba(139,92,246,0.15)' }}>
                 No links yet — click Add Link above
               </div>
             )}
@@ -241,7 +241,7 @@ export default function SubmitGame() {
                   <Gamepad2 size={16}/>
                 </motion.div>
               : <Save size={16} />}
-            {loading ? 'Adding...' : 'Add to FlixBase'}
+            {loading ? 'Adding...' : 'Add to GetFlix'}
           </motion.button>
         </motion.div>
       </div>

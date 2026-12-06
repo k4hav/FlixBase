@@ -4,7 +4,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        cinzel: ['Cinzel', 'serif'],
+        cinzel: ['Outfit', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
       },
     },

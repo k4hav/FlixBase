@@ -13,15 +13,15 @@ export default function Live() {
   return (
     <div className="min-h-screen bg-deep">
       <Head>
-        <title>Live Matches — FlixBase</title>
-        <meta name="description" content="Watch live Sports Event on FlixBase" />
+        <title>Live Matches — GetFlix</title>
+        <meta name="description" content="Watch live Sports Event on GetFlix" />
       </Head>
       <CinematicBackground />
 
       {/* Ambient glow */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <motion.div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%)', filter: 'blur(60px)' }}
+          style={{ background: 'radial-gradient(ellipse, rgba(229,9,20,0.08) 0%, transparent 70%)', filter: 'blur(60px)' }}
           animate={{ scale: [1, 1.1, 1], opacity: [0.5, 1, 0.5] }}
           transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
         />
@@ -33,9 +33,9 @@ export default function Live() {
         <motion.div initial={{ opacity:0, x:-14 }} animate={{ opacity:1, x:0 }} className="mb-8">
           <Link href="/">
             <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-              style={{ color:'#6a6a5a' }}
-              onMouseEnter={e=>e.currentTarget.style.color='#c9a84c'}
-              onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+              style={{ color:'#808080' }}
+              onMouseEnter={e=>e.currentTarget.style.color='#e50914'}
+              onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
               <ArrowLeft size={13} /> Back to Library
             </motion.div>
           </Link>
@@ -73,13 +73,13 @@ export default function Live() {
           </div>
 
           <h1 className="font-cinzel font-bold text-2xl sm:text-3xl mb-2"
-            style={{ fontFamily:'Cinzel,serif',
+            style={{ fontFamily:'Outfit, sans-serif',
               background:'linear-gradient(135deg,#ff6666,#cc0000)',
               WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-              filter:'drop-shadow(0 0 20px rgba(201,168,76,0.3))' }}>
+              filter:'drop-shadow(0 0 20px rgba(229,9,20,0.3))' }}>
             Live Sports
           </h1>
-          <p className="text-xs" style={{ color:'#6a6a5a' }}>
+          <p className="text-xs" style={{ color:'#808080' }}>
             Click any stream below to watch
           </p>
           <motion.div initial={{ scaleX:0 }} animate={{ scaleX:1 }} transition={{ delay:0.4, duration:1 }}
@@ -89,10 +89,10 @@ export default function Live() {
         {/* Stream links */}
         <motion.div initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2 }}
           className="p-6 rounded-2xl space-y-4"
-          style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(201,168,76,0.15)', backdropFilter:'blur(20px)' }}>
+          style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(229,9,20,0.15)', backdropFilter:'blur(20px)' }}>
 
           <div className="flex items-center gap-2 mb-2">
-            <Radio size={13} style={{ color:'#c9a84c' }} />
+            <Radio size={13} style={{ color:'#e50914' }} />
             <span className="section-tag">Watch Streams</span>
           </div>
 
@@ -109,13 +109,13 @@ export default function Live() {
               </div>
               <div className="flex-1">
                 <div className="font-semibold text-sm" style={{ color:s.color }}>{s.label}</div>
-                <div className="text-[11px] mt-0.5" style={{ color:'#6a6a5a' }}>{s.info}</div>
+                <div className="text-[11px] mt-0.5" style={{ color:'#808080' }}>{s.info}</div>
               </div>
               <ExternalLink size={14} style={{ color:s.color, opacity:0.6 }} />
             </motion.a>
           ))}
 
-          <p className="text-[10px] text-center mt-2" style={{ color:'#3a3a2a' }}>
+          <p className="text-[10px] text-center mt-2" style={{ color:'#404040' }}>
             If one stream doesn&apos;t work, try another
           </p>
         </motion.div>

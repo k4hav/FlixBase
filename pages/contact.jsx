@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Contact Us — FlixBase</title></Head>
+      <Head><title>Contact Us — GetFlix</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">
@@ -49,9 +49,9 @@ export default function Contact() {
         <motion.div initial={{ opacity:0, x:-14 }} animate={{ opacity:1, x:0 }} className="mb-6">
           <Link href="/">
             <motion.div whileHover={{ x:-3 }} className="inline-flex items-center gap-1.5 text-xs transition-colors"
-              style={{ color:'#6a6a5a' }}
-              onMouseEnter={e=>e.currentTarget.style.color='#c9a84c'}
-              onMouseLeave={e=>e.currentTarget.style.color='#6a6a5a'}>
+              style={{ color:'#808080' }}
+              onMouseEnter={e=>e.currentTarget.style.color='#e50914'}
+              onMouseLeave={e=>e.currentTarget.style.color='#808080'}>
               <ArrowLeft size={13} /> Back
             </motion.div>
           </Link>
@@ -60,16 +60,16 @@ export default function Contact() {
         {/* Header */}
         <motion.div initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} className="text-center mb-10">
           <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
-            style={{ background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.25)' }}>
-            <Mail size={24} style={{ color:'#c9a84c' }} />
+            style={{ background:'rgba(229,9,20,0.1)', border:'1px solid rgba(229,9,20,0.25)' }}>
+            <Mail size={24} style={{ color:'#e50914' }} />
           </div>
           <h1 className="font-cinzel font-bold text-2xl sm:text-3xl mb-2"
-            style={{ fontFamily:'Cinzel,serif',
-              background:'linear-gradient(135deg,#f5e4a8,#c9a84c)',
+            style={{ fontFamily:'Outfit, sans-serif',
+              background:'linear-gradient(135deg,#ff8a90,#e50914)',
               WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>
             Contact Us
           </h1>
-          <p className="text-xs leading-relaxed" style={{ color:'#6a6a5a' }}>
+          <p className="text-xs leading-relaxed" style={{ color:'#808080' }}>
             Have a question, suggestion or issue? We'd love to hear from you.
           </p>
           <div className="divider-gold w-20 mx-auto mt-3" />
@@ -81,10 +81,10 @@ export default function Contact() {
             <motion.div initial={{ opacity:0, scale:0.9 }} animate={{ opacity:1, scale:1 }} exit={{ opacity:0 }}
               className="text-center py-16">
               <motion.div animate={{ scale:[1,1.15,1] }} transition={{ repeat:Infinity, duration:2 }}>
-                <CheckCircle2 size={52} className="mx-auto mb-4" style={{ color:'#c9a84c' }} />
+                <CheckCircle2 size={52} className="mx-auto mb-4" style={{ color:'#e50914' }} />
               </motion.div>
-              <h3 className="font-cinzel text-xl mb-2" style={{ fontFamily:'Cinzel,serif', color:'#e8c87a' }}>Message Sent!</h3>
-              <p className="text-sm mb-6" style={{ color:'#6a6a5a' }}>We'll get back to you soon. Thank you! 🙏</p>
+              <h3 className="font-cinzel text-xl mb-2" style={{ fontFamily:'Outfit, sans-serif', color:'#ff4d55' }}>Message Sent!</h3>
+              <p className="text-sm mb-6" style={{ color:'#808080' }}>We'll get back to you soon. Thank you! 🙏</p>
               <motion.button whileHover={{ scale:1.03 }} onClick={() => setSuccess(false)}
                 className="btn-primary px-5 py-2.5 rounded-xl text-sm">Send Another</motion.button>
             </motion.div>
@@ -95,11 +95,11 @@ export default function Contact() {
         {!success && (
           <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
             className="space-y-4 p-6 rounded-2xl"
-            style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(201,168,76,0.12)', backdropFilter:'blur(20px)' }}>
+            style={{ background:'rgba(14,14,22,0.8)', border:'1px solid rgba(229,9,20,0.12)', backdropFilter:'blur(20px)' }}>
 
             {/* Name */}
             <div>
-              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
+              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
                 <User size={10} /> Name <span style={{ color:'#e05c3a' }}>*</span>
               </label>
               <input className={`input-dark w-full px-3 py-2.5 rounded-lg text-sm ${errors.name?'border-red-500/40':''}`}
@@ -109,8 +109,8 @@ export default function Contact() {
 
             {/* Email */}
             <div>
-              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
-                <Mail size={10} /> Email <span style={{ color:'#4a4a3a', letterSpacing:0 }}>optional</span>
+              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
+                <Mail size={10} /> Email <span style={{ color:'#595959', letterSpacing:0 }}>optional</span>
               </label>
               <input className="input-dark w-full px-3 py-2.5 rounded-lg text-sm"
                 value={form.email} onChange={e=>set('email',e.target.value)}
@@ -119,8 +119,8 @@ export default function Contact() {
 
             {/* Subject */}
             <div>
-              <label className="text-[10px] font-medium mb-1.5 tracking-[2px] uppercase block" style={{ color:'#6a6a5a' }}>
-                Subject <span style={{ color:'#4a4a3a', letterSpacing:0 }}>optional</span>
+              <label className="text-[10px] font-medium mb-1.5 tracking-[2px] uppercase block" style={{ color:'#808080' }}>
+                Subject <span style={{ color:'#595959', letterSpacing:0 }}>optional</span>
               </label>
               <input className="input-dark w-full px-3 py-2.5 rounded-lg text-sm"
                 value={form.subject} onChange={e=>set('subject',e.target.value)}
@@ -129,7 +129,7 @@ export default function Contact() {
 
             {/* Message */}
             <div>
-              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#6a6a5a' }}>
+              <label className="flex items-center gap-1.5 text-[10px] font-medium mb-1.5 tracking-[2px] uppercase" style={{ color:'#808080' }}>
                 <MessageSquare size={10} /> Message <span style={{ color:'#e05c3a' }}>*</span>
               </label>
               <textarea className={`input-dark w-full px-3 py-2.5 rounded-lg text-sm resize-none ${errors.message?'border-red-500/40':''}`}

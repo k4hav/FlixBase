@@ -17,7 +17,7 @@ export default function Collection() {
       <div className="fixed inset-0 pointer-events-none z-0">
         <motion.div
           className="absolute left-1/4 top-1/3 w-[500px] h-[400px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%)', filter: 'blur(60px)' }}
+          style={{ background: 'radial-gradient(ellipse, rgba(229,9,20,0.06) 0%, transparent 70%)', filter: 'blur(60px)' }}
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
         />
@@ -31,23 +31,23 @@ export default function Collection() {
             <div className="flex items-center gap-3">
               <div className="relative">
                 <motion.div className="absolute inset-0 rounded-xl"
-                  style={{ background: 'rgba(201,168,76,0.2)', filter: 'blur(8px)' }}
+                  style={{ background: 'rgba(229,9,20,0.2)', filter: 'blur(8px)' }}
                   animate={{ opacity: [0.3, 0.7, 0.3] }}
                   transition={{ repeat: Infinity, duration: 2.5 }}
                 />
                 <div className="relative w-11 h-11 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.28)' }}>
-                  <Heart size={18} style={{ color: '#c9a84c' }} />
+                  style={{ background: 'rgba(229,9,20,0.1)', border: '1px solid rgba(229,9,20,0.28)' }}>
+                  <Heart size={18} style={{ color: '#e50914' }} />
                 </div>
               </div>
               <div>
                 <h1 className="font-cinzel font-bold text-2xl tracking-widest"
-                  style={{ fontFamily: 'Cinzel,serif',
-                    background: 'linear-gradient(135deg,#f5e4a8,#c9a84c)',
+                  style={{ fontFamily: 'Outfit, sans-serif',
+                    background: 'linear-gradient(135deg,#ff8a90,#e50914)',
                     WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                   My Collection
                 </h1>
-                <p className="text-xs mt-0.5" style={{ color: '#4a4a3a' }}>
+                <p className="text-xs mt-0.5" style={{ color: '#595959' }}>
                   Saved in your browser · {collection.length} title{collection.length !== 1 ? 's' : ''}
                 </p>
               </div>
@@ -67,10 +67,10 @@ export default function Collection() {
           {/* Info banner */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="mt-4 flex items-start gap-2.5 px-4 py-3 rounded-xl text-xs"
-            style={{ background: 'rgba(201,168,76,0.05)', border: '1px solid rgba(201,168,76,0.12)' }}>
-            <BookOpen size={13} style={{ color: '#c9a84c', flexShrink: 0, marginTop: 1 }} />
-            <span style={{ color: '#6a6a5a' }}>
-              Your collection is saved in <span style={{ color: '#c9a84c' }}>this browser only</span> — it stays even after you close the tab.
+            style={{ background: 'rgba(229,9,20,0.05)', border: '1px solid rgba(229,9,20,0.12)' }}>
+            <BookOpen size={13} style={{ color: '#e50914', flexShrink: 0, marginTop: 1 }} />
+            <span style={{ color: '#808080' }}>
+              Your collection is saved in <span style={{ color: '#e50914' }}>this browser only</span> — it stays even after you close the tab.
               Heart any movie to add it here.
             </span>
           </motion.div>
@@ -88,8 +88,8 @@ export default function Collection() {
                 className="max-w-sm w-full p-6 rounded-2xl text-center"
                 style={{ background: 'rgba(14,14,22,0.95)', border: '1px solid rgba(192,57,43,0.3)' }}>
                 <Trash2 size={36} className="mx-auto mb-3" style={{ color: '#e57373' }} />
-                <h3 className="font-cinzel text-base mb-2" style={{ fontFamily: 'Cinzel,serif', color: '#f0eee8' }}>Clear collection?</h3>
-                <p className="text-xs mb-6" style={{ color: '#6a6a5a' }}>All {collection.length} saved titles will be removed.</p>
+                <h3 className="font-cinzel text-base mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#f0eee8' }}>Clear collection?</h3>
+                <p className="text-xs mb-6" style={{ color: '#808080' }}>All {collection.length} saved titles will be removed.</p>
                 <div className="flex gap-3 justify-center">
                   <motion.button whileHover={{ scale: 1.03 }} onClick={() => { clearCollection(); setConfirmClear(false); }}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
@@ -112,13 +112,13 @@ export default function Collection() {
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
               className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center"
-              style={{ background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.15)' }}>
-              <Heart size={32} style={{ color: 'rgba(201,168,76,0.4)' }} />
+              style={{ background: 'rgba(229,9,20,0.08)', border: '1px solid rgba(229,9,20,0.15)' }}>
+              <Heart size={32} style={{ color: 'rgba(229,9,20,0.4)' }} />
             </motion.div>
-            <h3 className="font-cinzel text-xl mb-2" style={{ fontFamily: 'Cinzel,serif', color: '#6a6a5a' }}>
+            <h3 className="font-cinzel text-xl mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#808080' }}>
               Nothing saved yet
             </h3>
-            <p className="text-sm mb-6" style={{ color: '#4a4a3a' }}>
+            <p className="text-sm mb-6" style={{ color: '#595959' }}>
               Heart any movie or series to save it here.
             </p>
             <Link href="/">
@@ -164,8 +164,8 @@ export default function Collection() {
 
                     {/* Saved heart badge */}
                     <div className="absolute top-2 right-2 z-20 w-6 h-6 rounded-full flex items-center justify-center"
-                      style={{ background: 'rgba(201,168,76,0.2)', border: '1px solid rgba(201,168,76,0.4)' }}>
-                      <Heart size={10} fill="#c9a84c" style={{ color: '#c9a84c' }} />
+                      style={{ background: 'rgba(229,9,20,0.2)', border: '1px solid rgba(229,9,20,0.4)' }}>
+                      <Heart size={10} fill="#e50914" style={{ color: '#e50914' }} />
                     </div>
 
                     <Link href={`/movies/${movie.id}`}>
@@ -177,9 +177,9 @@ export default function Collection() {
                               onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }}
                             />
                           ) : null}
-                          <div className="w-full h-full bg-[#13131e] items-center justify-center"
+                          <div className="w-full h-full bg-[#1f1f1f] items-center justify-center"
                             style={{ display: movie.poster_url ? 'none' : 'flex' }}>
-                            <Film size={28} style={{ color: '#4a4a3a' }} />
+                            <Film size={28} style={{ color: '#595959' }} />
                           </div>
                           <div className="absolute inset-0 poster-fade" />
                           {movie.type && (
@@ -193,15 +193,15 @@ export default function Collection() {
 
                         <div className="p-3">
                           <h3 className="font-medium text-sm leading-snug mb-1 line-clamp-2"
-                            style={{ color: '#e8e4d8' }}>
+                            style={{ color: '#f5f5f5' }}>
                             {movie.title}
                           </h3>
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px]" style={{ color: '#6a6a5a' }}>
+                            <span className="text-[11px]" style={{ color: '#808080' }}>
                               {movie.year}{movie.language ? ` · ${movie.language}` : ''}
                             </span>
                             {movie.rating && (
-                              <span className="flex items-center gap-0.5 text-[11px]" style={{ color: '#c9a84c' }}>
+                              <span className="flex items-center gap-0.5 text-[11px]" style={{ color: '#e50914' }}>
                                 <Star size={9} fill="currentColor" />{movie.rating}
                               </span>
                             )}
