@@ -39,7 +39,12 @@ export default function HeroTrailer({ videoId, active = true }) {
   return (
     <>
       <div className="absolute inset-0 pointer-events-none overflow-hidden"
-        style={{ containerType: 'size', opacity: playing && active ? 1 : 0, transition: 'opacity 0.6s ease' }} aria-hidden="true">
+        style={{
+          containerType: 'size', opacity: playing && active ? 1 : 0, transition: 'opacity 0.6s ease',
+          // YouTube draws its own pause button in the centre of the player; this soft hole keeps it out of sight
+          WebkitMaskImage: 'radial-gradient(circle at 50% 50%, transparent 0, transparent 38px, #000 86px)',
+          maskImage: 'radial-gradient(circle at 50% 50%, transparent 0, transparent 38px, #000 86px)',
+        }} aria-hidden="true">
         <iframe ref={ref} src={src} title="" tabIndex={-1} allow="autoplay; encrypted-media"
           onLoad={() => post(ref.current?.contentWindow, { event: 'listening', id: 1, channel: 'widget' })}
           style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', border: 0,
