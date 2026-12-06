@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-deep">
-      <Head><title>Contact Us — GetFlix</title></Head>
+      <Head><title>Contact Us — FlixBase</title></Head>
       <CinematicBackground />
 
       <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-20 pb-24">

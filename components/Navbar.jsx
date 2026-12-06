@@ -36,7 +36,7 @@ export default function Navbar() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6 sm:gap-9 min-w-0">
           <Link href="/" className="font-brand text-[22px] sm:text-[26px] leading-none text-white select-none flex-shrink-0">
-            GET<span style={{ color: '#e50914' }}>FLIX</span>
+            FLIX<span style={{ color: '#e50914' }}>BASE</span>
           </Link>
 
           <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto hide-scroll">
