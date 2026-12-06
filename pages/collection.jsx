@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import CinematicBackground from '../components/CinematicBackground';
 import { useCollection } from '../hooks/useCollection';
+import { movieUrl } from '../lib/seo';
 import { Heart, Trash2, Film, ArrowRight, Star, BookOpen } from 'lucide-react';
 
 export default function Collection() {
@@ -168,7 +169,7 @@ export default function Collection() {
                       <Heart size={10} fill="#e50914" style={{ color: '#e50914' }} />
                     </div>
 
-                    <Link href={`/movies/${movie.id}`}>
+                    <Link href={movieUrl(movie)}>
                       <div className="cursor-pointer">
                         <div className="relative aspect-[2/3] overflow-hidden">
                           {movie.poster_url ? (

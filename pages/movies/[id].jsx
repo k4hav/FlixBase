@@ -7,7 +7,7 @@ import CinematicBackground from '../../components/CinematicBackground';
 import VideoPlayer from '../../components/VideoPlayer';
 import EpisodeList from '../../components/EpisodeList';
 import MovieCard from '../../components/MovieCard';
-import { SITE, clip, titleJsonLd } from '../../lib/seo';
+import { SITE, clip, titleJsonLd, movieUrl, movieSlug, idFromSlug } from '../../lib/seo';
 import { isEmbedConfigured, isSeriesType, needsTmdbId, resolveImdbId, resolveTmdbId } from '../../lib/embed';
 import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
 
@@ -47,12 +47,12 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
     <Head>
       <title>{`${movie.title}${movie.year ? ` (${movie.year})` : ''} — Watch Online Free | FlixBase`}</title>
       <meta name="description" content={clip(`Watch ${movie.title}${movie.year ? ` (${movie.year})` : ''} online free${movie.language ? ` in ${movie.language}` : ''}. ${movie.overview || ''}`, 158)} />
-      <link rel="canonical" href={`${SITE}/movies/${movie.id}`} />
+      <link rel="canonical" href={`${SITE}${movieUrl(movie)}`} />
       <meta property="og:type" content={isSeries ? 'video.tv_show' : 'video.movie'} />
       <meta property="og:site_name" content="FlixBase" />
       <meta property="og:title" content={`${movie.title}${movie.year ? ` (${movie.year})` : ''} — FlixBase`} />
       <meta property="og:description" content={clip(movie.overview || `Watch ${movie.title} online on FlixBase.`, 200)} />
-      <meta property="og:url" content={`${SITE}/movies/${movie.id}`} />
+      <meta property="og:url" content={`${SITE}${movieUrl(movie)}`} />
       {movie.poster_url && <meta property="og:image" content={movie.poster_url} />}
       <meta name="twitter:card" content={movie.poster_url ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={`${movie.title} — FlixBase`} />
@@ -542,13 +542,15 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
 export async function getStaticPaths() {
   try {
     const movies = await getMovies();
-    return { paths: movies.map(m=>({params:{id:m.id}})), fallback:'blocking' };
+    return { paths: movies.map(m=>({params:{id:movieSlug(m)}})), fallback:'blocking' };
   } catch { return { paths:[], fallback:'blocking' }; }
 }
 
 export async function getStaticProps({ params }) {
   try {
-    const movie = await getMovieById(params.id);
+    const movie = await getMovieById(idFromSlug(params.id));
+    // old /movies/123 links and wrong slugs go to the canonical address
+    if (params.id !== movieSlug(movie)) return { redirect:{ destination: movieUrl(movie), permanent:true }, revalidate:60 };
     // imdb_id DB se, nahi mila to (OMDB_API_KEY set ho to) title+year se resolve
     const imdbId = (await resolveImdbId(movie)) || null;
     // TMDB id from the DB (tmdb_id column) or, if TMDB_API_KEY is set, looked up from the IMDb id
