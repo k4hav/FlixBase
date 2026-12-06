@@ -125,38 +125,37 @@ export default function Home({ movies: initial }) {
   const [paused, setPaused] = useState(false);
   const hero = heroes[hi % Math.max(heroes.length, 1)];
 
-  // trailer behind the billboard: desktop only, skipped for reduced motion / data saver
+  // trailer behind the billboard (also on phones); skipped for reduced motion / data saver
   const [trailerOk, setTrailerOk] = useState(false);
   const [trailerFor, setTrailerFor] = useState({}); // id -> youtube id (looked up for titles saved without one)
-  const [trailerOn, setTrailerOn] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const saver = navigator.connection?.saveData;
-    setTrailerOk(window.innerWidth >= 768 && !reduce && !saver);
+    setTrailerOk(!reduce && !saver);
   }, []);
-  const heroTrailer = hero ? (youtubeId(hero.trailer_url) || trailerFor[hero.id] || null) : null;
+  const trailerOf = (m) => (m ? (youtubeId(m.trailer_url) || trailerFor[m.id] || null) : null);
+  // look every billboard title up in advance so a trailer is ready the moment its slide shows
   useEffect(() => {
-    if (!trailerOk || !hero || youtubeId(hero.trailer_url) || trailerFor[hero.id] !== undefined || !hero.imdb_id) return;
+    if (!trailerOk) return;
     let off = false;
-    fetch(`/api/trailer?imdb=${hero.imdb_id}${/series|anime/i.test(hero.type || '') ? '&series=1' : ''}`)
-      .then(r => r.json()).then(d => { if (!off) setTrailerFor(t => ({ ...t, [hero.id]: d.youtubeId || null })); })
-      .catch(() => { if (!off) setTrailerFor(t => ({ ...t, [hero.id]: null })); });
+    heroes.forEach(m => {
+      if (youtubeId(m.trailer_url) || trailerFor[m.id] !== undefined || !m.imdb_id) return;
+      fetch(`/api/trailer?imdb=${m.imdb_id}${/series|anime/i.test(m.type || '') ? '&series=1' : ''}`)
+        .then(r => r.json()).then(d => { if (!off) setTrailerFor(t => ({ ...t, [m.id]: d.youtubeId || null })); })
+        .catch(() => { if (!off) setTrailerFor(t => ({ ...t, [m.id]: null })); });
+    });
     return () => { off = true; };
-  }, [hero?.id, trailerOk]);
-  // let the poster show first, then start the video
-  useEffect(() => {
-    setTrailerOn(false);
-    if (!trailerOk || !heroTrailer) return;
-    const t = setTimeout(() => setTrailerOn(true), 900);
-    return () => clearTimeout(t);
-  }, [hero?.id, heroTrailer, trailerOk]);
+  }, [heroes.map(m => m.id).join(','), trailerOk]);
+  const heroTrailer = trailerOk ? trailerOf(hero) : null;
+  const nextHero = heroes.length > 1 ? heroes[(hi + 1) % heroes.length] : null;
+  const nextTrailer = trailerOk ? trailerOf(nextHero) : null; // preloaded (hidden) so the switch is instant
 
   // rotate: quickly without a trailer, give a trailer 30s
   useEffect(() => {
     if (heroes.length < 2 || paused) return;
-    const t = setTimeout(() => setHi(i => (i + 1) % heroes.length), trailerOn ? 30000 : 6000);
+    const t = setTimeout(() => setHi(i => (i + 1) % heroes.length), heroTrailer ? 30000 : 6000);
     return () => clearTimeout(t);
-  }, [heroes.length, paused, hi, trailerOn]);
+  }, [heroes.length, paused, hi, heroTrailer]);
   const types = ['All', 'Movie', 'Series', 'Anime', 'Documentary'];
 
   const filtered = movies.filter(m => {
@@ -209,11 +208,14 @@ export default function Home({ movies: initial }) {
 
         {/* ══ BILLBOARD ══ */}
         {hero ? (
-          <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px]" style={{ minHeight: 'min(66vh, 560px)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+          <section onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setPaused(false)} className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px]" style={{ minHeight: 'min(66vh, 560px)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
             <img key={`bg-${hero.id}`} src={hero.poster_url} alt="" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-top hero-fade"
               style={{ filter: 'blur(28px) brightness(0.45)', transform: 'scale(1.15)' }} />
-            {trailerOn && heroTrailer && <HeroTrailer key={heroTrailer} videoId={heroTrailer} />}
+            {[
+              nextTrailer && nextHero && nextHero.id !== hero.id ? <HeroTrailer key={`yt-${nextHero.id}`} videoId={nextTrailer} active={false} /> : null,
+              heroTrailer ? <HeroTrailer key={`yt-${hero.id}`} videoId={heroTrailer} active /> : null,
+            ]}
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0d0d0f 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
             <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #0d0d0f, transparent)' }} />
 
@@ -249,11 +251,6 @@ export default function Home({ movies: initial }) {
                 </div>
               </div>
 
-              <Link href={movieUrl(hero)} className="hidden md:block flex-shrink-0">
-                <img src={hero.poster_url} alt={hero.title}
-                  className="rounded-2xl object-cover"
-                  style={{ width: 240, aspectRatio: '2/3', boxShadow: '0 20px 60px rgba(0,0,0,0.7)' }} />
-              </Link>
             </div>
             {heroes.length > 1 && (
               <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
