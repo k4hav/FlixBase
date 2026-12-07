@@ -12,7 +12,7 @@ import HeroTrailer, { youtubeId } from '../components/HeroTrailer';
 import { ChevronLeft, ChevronRight, Download, Play, Info } from 'lucide-react';
 
 
-function NoticeBoard() {
+function NoticeBoard({ onAdd }) {
   const [visible, setVisible] = useState(true);
   if (!visible) return null;
   return (
@@ -36,8 +36,8 @@ function NoticeBoard() {
           <p className="text-xs font-semibold mb-1" style={{ color:'#ff4d55' }}>Notice</p>
           <p className="text-[11px] leading-relaxed" style={{ color:'#a3a3a3' }}>
             <span style={{ color:'#e50914' }}>Disclaimer:</span> FlixBase does not own or host any content.
-            All movies, series and links available here are sourced from the internet through deep online research
-            We are not responsible for any third-party content. If you have a copyright concern, please{' '}
+            Everything here is sourced from the internet, the same internet you could have searched yourself,
+            we just skip the pop-ups. We are not responsible for any third-party content. If you have a copyright concern, please{' '}
             <Link href="/contact">
               <span className="underline cursor-pointer"
                 style={{ color:'#e50914' }}
@@ -67,6 +67,19 @@ function NoticeBoard() {
     easier by removing most of the unwanted 
     ads, pop-ups, redirects, and unnecessary 
     distractions found on other websites.
+  </p>
+  <p
+    className="text-[11px] leading-relaxed mt-2"
+    style={{ color: '#a3a3a3' }}
+  >
+    Can&apos;t find a movie or series? Anyone can add it, no account and no approval needed.{' '}
+    <button type="button" onClick={onAdd} className="underline cursor-pointer"
+      style={{ color:'#e50914' }}
+      onMouseEnter={e=>e.target.style.color='#ff8a90'}
+      onMouseLeave={e=>e.target.style.color='#e50914'}>
+      Add it yourself
+    </button>
+    {' '}and it shows up on the site within seconds.
   </p>
 </div>
           
@@ -170,12 +183,6 @@ export default function Home({ movies: initial }) {
   const paginated  = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   // Page numbers to show
-  const getPageNumbers = () => {
-    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-    if (page <= 4) return [1, 2, 3, 4, 5, '...', totalPages];
-    if (page >= totalPages - 3) return [1, '...', totalPages-4, totalPages-3, totalPages-2, totalPages-1, totalPages];
-    return [1, '...', page-1, page, page+1, '...', totalPages];
-  };
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -291,7 +298,7 @@ export default function Home({ movies: initial }) {
         </section>
 
        {/* Notice Board */}
-<NoticeBoard /> 
+<NoticeBoard onAdd={() => setAddOpen(true)} />
        
         {/* ══ ALL TITLES ══ */}
         <section id="explore" className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 pb-24">
@@ -360,26 +367,6 @@ export default function Home({ movies: initial }) {
                   >
                     <ChevronLeft size={14} /> Prev
                   </motion.button>
-
-                  {/* Page numbers */}
-                  {getPageNumbers().map((p, i) => (
-                    <motion.button
-                      key={i}
-                      onClick={() => p !== '...' && changePage(p)}
-                      whileHover={p !== '...' ? { scale: 1.08 } : {}}
-                      whileTap={p !== '...' ? { scale: 0.93 } : {}}
-                      className="w-9 h-9 rounded-xl text-xs font-medium transition-all flex items-center justify-center"
-                      style={p === page
-                        ? { background: 'rgba(229,9,20,0.2)', border: '1px solid rgba(229,9,20,0.45)', color: '#ff4d55',
-                            boxShadow: '0 0 16px rgba(229,9,20,0.15)', cursor: 'default' }
-                        : p === '...'
-                          ? { background: 'transparent', border: 'none', color: '#595959', cursor: 'default' }
-                          : { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', color: '#a3a3a3', cursor: 'pointer' }
-                      }
-                    >
-                      {p}
-                    </motion.button>
-                  ))}
 
                   {/* Next */}
                   <motion.button
