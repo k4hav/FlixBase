@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Helvetica,Arial,sans-serif"><rect width="1000" height="300" rx="22" fill="#0d0d0f"/><rect x="0.5" y="0.5" width="999" height="299" rx="22" fill="none" stroke="rgba(255,255,255,0.08)"/><defs><radialGradient id="g" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#e50914" stop-opacity="0.28"/><stop offset="1" stop-color="#e50914" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="300" rx="22" fill="url(#g)"><animate attributeName="opacity" values="0.55;1;0.55" dur="5s" repeatCount="indefinite"/></rect>
+<text x="500" y="150" text-anchor="middle" font-size="96" font-weight="900" letter-spacing="-3" fill="#fff">FLIX<tspan fill="#e50914">BASE</tspan></text>
+<g font-size="20" fill="#a1a1a6" text-anchor="middle">
+<text x="500" y="200">Movies, web series and anime. Watch free.<animate attributeName="opacity" values="1;1;0;0;0;0;1" keyTimes="0;0.28;0.33;0.6;0.66;0.95;1" dur="12s" repeatCount="indefinite"/></text>
+<text x="500" y="200">Built-in player with 4 servers and auto failover.<animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.28;0.33;0.6;0.66;0.95;1" dur="12s" repeatCount="indefinite"/></text>
+<text x="500" y="200">Can&#8217;t find a title? Add it yourself in one click.<animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.28;0.33;0.6;0.66;0.95;1" dur="12s" repeatCount="indefinite"/></text>
+</g>
+<rect x="420" y="236" width="160" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
+<rect x="420" y="236" width="48" height="3" rx="1.5" fill="#e50914"><animate attributeName="x" values="420;532;420" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" keyTimes="0;0.5;1"/></rect></svg>
