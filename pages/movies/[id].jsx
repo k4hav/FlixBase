@@ -244,7 +244,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
       {canWatch && (
         <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="flex-1 min-w-0">
           <p className="mb-2.5 text-[12px] leading-relaxed" style={{ color: '#8e8e93' }}>
-            🦁 Tip: use <span className="text-white font-medium">Brave</span> to block ads here. We don&apos;t host the player, so it may bring its own ads. We also don&apos;t get paid for them, sadly.
+            🦁 Tip: use <span className="text-white font-medium">Brave</span> to block ads here. FlixBase don&apos;t host any video, so it may bring its own ads. Also I don&apos;t get paid for them, sadly.
           </p>
           <VideoPlayer
             movieId={movie.id}
