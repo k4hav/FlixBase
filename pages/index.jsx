@@ -37,7 +37,7 @@ function NoticeBoard({ onAdd }) {
           <p className="text-[11px] leading-relaxed" style={{ color:'#a3a3a3' }}>
             <span style={{ color:'#e50914' }}>Disclaimer:</span> FlixBase does not own or host any content.
             Everything here is sourced from the internet, the same internet you could have searched yourself,
-            we just skip the pop-ups. We are not responsible for any third-party content. If you have a copyright concern, please{' '}
+            I just skip the pop-ups. FlixBase am not responsible for any third-party content. If you have a copyright concern, please{' '}
             <Link href="/contact">
               <span className="underline cursor-pointer"
                 style={{ color:'#e50914' }}
@@ -46,7 +46,7 @@ function NoticeBoard({ onAdd }) {
                 contact us
               </span>
             </Link>
-            {' '}and we will remove it immediately. 🙏
+            {' '}and I will remove it immediately.
           </p>
 {/* Why FlixBase */}
 <div className="mt-4 pt-4 border-t border-white/10">
@@ -72,7 +72,7 @@ function NoticeBoard({ onAdd }) {
     className="text-[11px] leading-relaxed mt-2"
     style={{ color: '#a3a3a3' }}
   >
-    Can&apos;t find a movie or series? Anyone can add it, no account and no approval needed.{' '}
+    Can&apos;t find a movie or series? Anyone can add it.{' '}
     <button type="button" onClick={onAdd} className="underline cursor-pointer"
       style={{ color:'#e50914' }}
       onMouseEnter={e=>e.target.style.color='#ff8a90'}
