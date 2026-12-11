@@ -61,7 +61,7 @@ export default function DiscordPopup() {
         </div>
         <h2 className="text-white text-[20px] font-semibold">Join the FlixBase Discord</h2>
         <p className="mt-2 text-[14px] leading-relaxed" style={{ color: '#a1a1a6' }}>
-          Ask for a movie, report a broken server, share ideas and get updates first.
+          Report a broken server, share ideas, or just say hi. We reply faster than your WiFi.
         </p>
 
         <a
