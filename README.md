@@ -202,6 +202,7 @@ Variables that start with `NEXT_PUBLIC_` are built into the site and visible to 
 | `NEXT_PUBLIC_EMBED_1..4_NAME` | Yes (at least 1) | Name shown on the server button |
 | `NEXT_PUBLIC_EMBED_1..4_MOVIE_URL` | Yes (at least 1) | Movie link template |
 | `NEXT_PUBLIC_EMBED_1..4_TV_URL` | For series | Series link template |
+| `NEXT_PUBLIC_DISCORD_URL` | Optional | Discord invite link. Adds a navbar button and a join popup |
 | `NEXT_PUBLIC_EMBED_SANDBOX` | Optional | `false` if a provider refuses to play in the sandbox |
 | `NEXT_PUBLIC_EMBED_LOAD_TIMEOUT` | Optional | Milliseconds before switching server. Default `15000` |
 
