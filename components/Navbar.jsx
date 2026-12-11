@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { Bookmark } from 'lucide-react';
+import { Bookmark, MessagesSquare } from 'lucide-react';
+import { DISCORD_URL } from '../lib/discord';
 import { useCollection } from '../hooks/useCollection';
 
 const LINKS = [
@@ -56,6 +57,20 @@ export default function Navbar() {
           </div>
         </div>
 
+        <div className="flex items-center gap-4 flex-shrink-0">
+        {DISCORD_URL && (
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join our Discord"
+            className="flex items-center gap-1.5 text-[13px] font-medium text-white px-3 py-1.5 rounded-full"
+            style={{ background: '#5865F2' }}
+          >
+            <MessagesSquare size={15} />
+            <span className="hidden sm:inline">Discord</span>
+          </a>
+        )}
         <Link
           href="/collection"
           aria-label="My list"
@@ -70,6 +85,7 @@ export default function Navbar() {
             </span>
           )}
         </Link>
+        </div>
       </div>
     </nav>
   );
