@@ -244,7 +244,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
       {canWatch && (
         <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="flex-1 min-w-0">
           <p className="mb-2.5 text-[12px] leading-relaxed" style={{ color: '#8e8e93' }}>
-            🦁 Tip: use <span className="text-white font-medium">Brave</span> to block ads here. We don&apos;t host the player, so it may bring its own ads. We also don&apos;t get paid for them, sadly.
+            🦁 Pro tip: open this in <span className="text-white font-medium">Brave</span>. The player isn&apos;t ours, so it comes with its own ads, and we see exactly zero rupees from them. Brave blocks them for free. Think of it as a bodyguard for your eyeballs.
           </p>
           <VideoPlayer
             movieId={movie.id}
