@@ -202,6 +202,7 @@ Variables that start with `NEXT_PUBLIC_` are built into the site and visible to 
 | `NEXT_PUBLIC_EMBED_1..10_NAME` | Yes (at least 1) | Name shown on the server button |
 | `NEXT_PUBLIC_EMBED_1..10_MOVIE_URL` | Yes (at least 1) | Movie link template |
 | `NEXT_PUBLIC_EMBED_1..10_TV_URL` | For series | Series link template |
+| `NEXT_PUBLIC_ADFREE_SERVERS` | Optional | Server numbers to mark with an "Ad-free" badge, for example `3` or `3,5` |
 | `NEXT_PUBLIC_EMBED_SANDBOX` | Optional | `false` if a provider refuses to play in the sandbox |
 | `NEXT_PUBLIC_EMBED_LOAD_TIMEOUT` | Optional | Milliseconds before switching server. Default `15000` |
 
