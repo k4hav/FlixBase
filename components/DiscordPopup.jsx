@@ -61,7 +61,7 @@ export default function DiscordPopup() {
         </div>
         <h2 className="text-white text-[20px] font-semibold">Join the Useless Project Lab </h2>
         <p className="mt-2 text-[14px] leading-relaxed" style={{ color: '#a1a1a6' }}>
-          Report a broken server, share ideas, or just say hi. I fix bugs the same way Claude made them: with zero knowledge.
+          Report a broken server, share ideas, or just say hi. I fix bugs the same way I made them: with zero knowledge.
         </p>
 
         <a
