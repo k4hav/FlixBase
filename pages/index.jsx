@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import ContinueWatching from '../components/ContinueWatching';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -283,6 +284,15 @@ export default function Home({ movies: initial }) {
               </div>
             )}
           </section>
+        ) : loading ? (
+          <section className="relative overflow-hidden mx-3 sm:mx-8 mt-20 rounded-[28px] shimmer" style={{ minHeight: 'min(66vh, 560px)' }} aria-hidden="true">
+            <div className="absolute left-4 sm:left-12 bottom-24 w-[70%] max-w-xl">
+              <div className="h-10 sm:h-14 rounded-xl w-3/4 mb-4" style={{ background: 'rgba(255,255,255,0.08)' }} />
+              <div className="h-3 rounded w-1/2 mb-3" style={{ background: 'rgba(255,255,255,0.06)' }} />
+              <div className="h-3 rounded w-5/6 mb-6" style={{ background: 'rgba(255,255,255,0.06)' }} />
+              <div className="h-10 rounded-full w-28" style={{ background: 'rgba(255,255,255,0.1)' }} />
+            </div>
+          </section>
         ) : (
           <section className="relative px-4 pt-32 pb-12 text-center">
             <p className="font-brand text-5xl sm:text-7xl text-white">FLIX<span style={{ color: '#e50914' }}>BASE</span></p>
@@ -310,6 +320,8 @@ export default function Home({ movies: initial }) {
             </Link>
           </div>
         </section>
+
+        <ContinueWatching />
 
        {/* Notice Board */}
 <NoticeBoard onAdd={() => setAddOpen(true)} />

@@ -12,7 +12,7 @@ export default function Document() {
   {/* Favicon */}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="shortcut icon" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
   {/* Theme */}

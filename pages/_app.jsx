@@ -2,6 +2,7 @@ import '../styles/globals.css';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import DiscordPopup from '../components/DiscordPopup';
+import InstallPrompt from '../components/InstallPrompt';
 import { Analytics } from '@vercel/analytics/next';
 
 const pageVariants = {
@@ -27,6 +28,7 @@ export default function App({ Component, pageProps, router }) {
         </motion.div>
       </AnimatePresence>
       <DiscordPopup />
+      <InstallPrompt />
       <Analytics />
     </>
   );
