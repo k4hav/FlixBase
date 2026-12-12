@@ -197,7 +197,7 @@ Variables that start with `NEXT_PUBLIC_` are built into the site and visible to 
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Public key for reading titles |
 | `TRAKT_CLIENT_ID` | For Add and trailers | Searches Trakt. Free at [trakt.tv/oauth/applications/new](https://trakt.tv/oauth/applications/new) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Recommended | Lets the server save added titles safely |
-| `TMDB_API_KEY` | Recommended | Real season counts, episode details, TMDB ids and posters |
+| `TMDB_ACCESS_TOKEN` | Recommended | TMDB "API Read Access Token" (starts with `eyJ`). Powers season counts, episodes, ids, posters, cast, director and the `/api/tmdb` route. `TMDB_API_KEY` also works |
 | `OMDB_API_KEY` | Optional | Fallback poster and IMDb id lookup |
 | `NEXT_PUBLIC_EMBED_1..10_NAME` | Yes (at least 1) | Name shown on the server button |
 | `NEXT_PUBLIC_EMBED_1..10_MOVIE_URL` | Yes (at least 1) | Movie link template |
@@ -312,6 +312,7 @@ Open **Supabase → Table Editor → `movies`** and insert a row. Set `status` t
 | `/api/trakt/search` | GET | Search Trakt for a title to add |
 | `/api/trakt/add` | POST | Save a title from its Trakt id (rate limited) |
 | `/api/trakt/status` | GET | Checks keys and permissions and tells you what is missing |
+| `/api/tmdb` | GET | Everything TMDB has for a title in one call: details, cast, crew, trailer, images, ratings, where to stream, recommendations. Use `?imdb=tt...&type=movie` (or `tv`). Cached 6 hours |
 | `/api/series` | GET | Seasons and episodes (TMDB first, Trakt as fallback). Cached 1 hour |
 | `/api/trailer` | GET | Finds a YouTube trailer id. Cached 7 days |
 | `/sitemap.xml` | GET | Generated sitemap |

@@ -11,9 +11,10 @@ import { recordRecent } from '../../lib/recent';
 import MovieCard from '../../components/MovieCard';
 import { SITE, clip, titleJsonLd, movieUrl, movieSlug, idFromSlug } from '../../lib/seo';
 import { isEmbedConfigured, isSeriesType, needsTmdbId, resolveImdbId, resolveTmdbId } from '../../lib/embed';
+import { tmdbDetails } from '../../lib/tmdb';
 import { ArrowLeft, Star, Download, ExternalLink, Film, User, Tv2, Play } from 'lucide-react';
 
-export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
+export default function MovieDetail({ movie, imdbId, tmdbId, related = [], extra = null }) {
   const isSeries = isSeriesType(movie?.type);
   const canWatch = Boolean(movie) && isEmbedConfigured(isSeries, { imdbId, tmdbId });
   const [seasons, setSeasons] = useState([]);
@@ -300,6 +301,37 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
             <p className="text-sm leading-relaxed" style={{ color:'#a8a49a' }}>{movie.overview}</p>
             </motion.div>
           )}
+
+          {extra && (
+            <div className="mb-6">
+              {extra.tagline && <p className="text-sm italic mb-3" style={{ color:'#8e8e93' }}>&ldquo;{extra.tagline}&rdquo;</p>}
+              {(extra.directors.length > 0 || extra.creators.length > 0 || extra.certification || extra.runtime) && (
+                <p className="text-[13px] mb-4" style={{ color:'#a1a1a6' }}>
+                  {extra.creators.length > 0 ? 'Created by' : 'Directed by'}{' '}
+                  <span className="text-white">{(extra.creators.length ? extra.creators : extra.directors).join(', ')}</span>
+                  {extra.certification && <span> · {extra.certification}</span>}
+                  {extra.runtime && <span> · {extra.runtime} min</span>}
+                  {extra.seasons && <span> · {extra.seasons} season{extra.seasons > 1 ? 's' : ''}</span>}
+                </p>
+              )}
+              {extra.cast.length > 0 && (
+                <>
+                  <div className="section-tag mb-2">Cast</div>
+                  <div className="flex gap-3 overflow-x-auto pb-1 hide-scroll">
+                    {extra.cast.map((c) => (
+                      <div key={c.name + c.character} className="flex-shrink-0 w-[84px] text-center">
+                        <div className="w-[84px] h-[84px] rounded-full overflow-hidden" style={{ background:'#1c1c1e', boxShadow:'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
+                          {c.photo && <img src={c.photo} alt={c.name} loading="lazy" className="w-full h-full object-cover" />}
+                        </div>
+                        <p className="mt-1.5 text-[12px] text-white leading-tight">{c.name}</p>
+                        {c.character && <p className="text-[11px] leading-tight" style={{ color:'#8e8e93' }}>{c.character}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
           </motion.div>
 
       {/* Trailer */}
@@ -562,6 +594,14 @@ export async function getStaticProps({ params }) {
     const imdbId = (await resolveImdbId(movie)) || null;
     // TMDB id from the DB (tmdb_id column) or, if TMDB_API_KEY is set, looked up from the IMDb id
     const tmdbId = needsTmdbId(isSeriesType(movie.type)) ? (await resolveTmdbId(movie, imdbId)) || null : null;
+    // extra details from TMDB (cast, director, tagline...) when TMDB is set up; the page works without it
+    let extra = null;
+    try {
+      const kind = isSeriesType(movie.type) ? 'tv' : 'movie';
+      const tid = tmdbId || (await resolveTmdbId(movie, imdbId));
+      const d = tid ? await tmdbDetails(kind, tid) : null;
+      if (d) extra = { tagline:d.tagline, directors:d.directors, creators:d.creators, certification:d.certification, runtime:d.runtime, seasons:d.seasons, cast:d.cast.slice(0, 12) };
+    } catch {}
     // internal links: same-genre titles first, then the same type
     let related = [];
     try {
@@ -571,6 +611,6 @@ export async function getStaticProps({ params }) {
       related = all.map(m => [score(m), m]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 12)
         .map(([, m]) => ({ id:m.id, title:m.title, year:m.year || null, type:m.type || null, language:m.language || null, rating:m.rating || null, poster_url:m.poster_url }));
     } catch {}
-    return { props:{ movie, imdbId, tmdbId, related }, revalidate:60 };
+    return { props:{ movie, imdbId, tmdbId, related, extra }, revalidate:60 };
   } catch { return { notFound:true }; }
 }
