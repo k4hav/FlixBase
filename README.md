@@ -30,7 +30,7 @@
 
 ## What is FlixBase?
 
-FlixBase is a movie and series library you host yourself. Titles live in a Supabase table. The site reads them, shows a billboard with trailers, and plays each title in a built-in player that has up to four servers and switches by itself when one fails.
+FlixBase is a movie and series library you host yourself. Titles live in a Supabase table. The site reads them, shows a billboard with trailers, and plays each title in a built-in player that has up to ten servers and switches by itself when one fails.
 
 Visitors can also add a missing title in one click. They search the Trakt database, press **Add**, and it is live. Nothing to approve.
 
@@ -41,7 +41,7 @@ Visitors can also add a missing title in one click. They search the Trakt databa
 | | Feature | What it does |
 |---|---------|--------------|
 | 🎞️ | **Billboard with trailers** | Seven rotating slides. A muted YouTube trailer plays behind the title, and the next one is already loading. |
-| ▶️ | **Built-in player** | Up to 4 servers. Checks each one, moves on if it is down or slow, and remembers your choice. |
+| ▶️ | **Built-in player** | Up to 10 servers. Checks each one, moves on if it is down or slow, and remembers your choice. |
 | 📺 | **Real seasons and episodes** | Only the seasons and episodes that exist. Each episode shows its picture, runtime, air date and summary. |
 | ➕ | **Add a title yourself** | Search Trakt, click Add. The server saves the details, so nobody can add custom text or links. |
 | 🔖 | **My List** | Save titles in your own browser. No account. |
@@ -71,7 +71,7 @@ The browser asks Next.js for a page. Next.js reads titles from Supabase and buil
 <img src="docs/flow-player.svg" alt="Player trying server 1, then server 2 when server 1 is down" width="100%" />
 </div>
 
-Press play and the player tries Server 1. If it does not answer, or the page takes too long, it moves to Server 2, then 3, then 4, and tells you. If you click a server yourself, it is never skipped automatically.
+Press play and the player tries Server 1. If it does not answer, or the page takes too long, it moves to Server 2, then 3, then 4 and so on, and tells you. If you click a server yourself, it is never skipped automatically.
 
 ### 3. Adding a missing title
 
@@ -199,9 +199,9 @@ Variables that start with `NEXT_PUBLIC_` are built into the site and visible to 
 | `SUPABASE_SERVICE_ROLE_KEY` | Recommended | Lets the server save added titles safely |
 | `TMDB_API_KEY` | Recommended | Real season counts, episode details, TMDB ids and posters |
 | `OMDB_API_KEY` | Optional | Fallback poster and IMDb id lookup |
-| `NEXT_PUBLIC_EMBED_1..4_NAME` | Yes (at least 1) | Name shown on the server button |
-| `NEXT_PUBLIC_EMBED_1..4_MOVIE_URL` | Yes (at least 1) | Movie link template |
-| `NEXT_PUBLIC_EMBED_1..4_TV_URL` | For series | Series link template |
+| `NEXT_PUBLIC_EMBED_1..10_NAME` | Yes (at least 1) | Name shown on the server button |
+| `NEXT_PUBLIC_EMBED_1..10_MOVIE_URL` | Yes (at least 1) | Movie link template |
+| `NEXT_PUBLIC_EMBED_1..10_TV_URL` | For series | Series link template |
 | `NEXT_PUBLIC_EMBED_SANDBOX` | Optional | `false` if a provider refuses to play in the sandbox |
 | `NEXT_PUBLIC_EMBED_LOAD_TIMEOUT` | Optional | Milliseconds before switching server. Default `15000` |
 
@@ -220,7 +220,7 @@ After you change any `NEXT_PUBLIC_*` value, open **Deployments → ⋯ → Redep
 
 ## The player
 
-The movie page works out the video link for each title. You set up to four servers once, as link templates. The player fills in the ids.
+The movie page works out the video link for each title. You set up to ten servers once, as link templates. The player fills in the ids.
 
 | Placeholder | Replaced with |
 |-------------|---------------|

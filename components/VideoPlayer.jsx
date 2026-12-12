@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Play, RotateCw, Maximize2, Minimize2, Settings, ChevronRight, ChevronLeft, AlertTriangle } from 'lucide-react';
-import { getServers, buildEmbedUrl, templateSupports, isValidImdbId, isValidTmdbId, LANGUAGES } from '../lib/embed';
+import { getServers, buildEmbedUrl, templateSupports, isValidImdbId, isValidTmdbId, LANGUAGES, MAX_SERVERS } from '../lib/embed';
 
 // iframe sandbox: blocks pop-ups and top-level redirects.
 // If your provider refuses to play inside a sandbox, set NEXT_PUBLIC_EMBED_SANDBOX=false.
@@ -306,7 +306,7 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, s
 
   // diagnostics (?playerdebug=1)
   const hidden = allServers.filter((a) => !servers.some((s) => s.n === a.n));
-  const unset = [1, 2, 3, 4].filter((n) => !allServers.some((s) => s.n === n));
+  const unset = Array.from({ length: MAX_SERVERS }, (_, i) => i + 1).filter((n) => !allServers.some((s) => s.n === n));
   const why = (tpl) => {
     const r = [];
     if (/\{(id|imdbId)\}/.test(tpl) && !isValidImdbId(imdbId)) r.push('an IMDb id');
