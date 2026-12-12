@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Head from 'next/head';
@@ -127,15 +127,21 @@ export default function Home({ movies: initial }) {
   // Reset to page 1 when filter or search changes
   useEffect(() => { setPage(1); }, [query, filter]);
 
-  // 7 billboard titles: featured ones first, then the newest with a poster
+  // 10 billboard titles: featured ones first, then the newest with a poster
   const heroes = (() => {
     const withArt = movies.filter(m => m.poster_url);
     const picked = withArt.filter(m => m.featured);
-    [...withArt.filter(m => youtubeId(m.trailer_url)), ...withArt].forEach(m => { if (picked.length < 7 && !picked.includes(m)) picked.push(m); });
-    return picked.slice(0, 7);
+    [...withArt.filter(m => youtubeId(m.trailer_url)), ...withArt].forEach(m => { if (picked.length < 10 && !picked.includes(m)) picked.push(m); });
+    return picked.slice(0, 10);
   })();
   const [hi, setHi] = useState(0);
   const [paused, setPaused] = useState(false);
+  const stripRef = useRef(null);
+  // keep the active thumbnail in view inside the strip (without scrolling the page)
+  useEffect(() => {
+    const box = stripRef.current; const el = box?.querySelector('[data-on]');
+    if (box && el) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' });
+  }, [hi]);
   const hero = heroes[hi % Math.max(heroes.length, 1)];
 
   // trailer behind the billboard (also on phones); skipped for reduced motion / data saver
@@ -226,7 +232,7 @@ export default function Home({ movies: initial }) {
             <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #0d0d0f 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.15) 100%)' }} />
             <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(to top, #0d0d0f, transparent)' }} />
 
-            <div key={hero.id} className="hero-fade relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-14 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
+            <div key={hero.id} className="hero-fade relative max-w-[1400px] mx-auto px-4 sm:px-12 pt-16 pb-28 sm:pb-24 flex items-end sm:items-center justify-between gap-10" style={{ minHeight: 'min(66vh, 560px)' }}>
               <div className="max-w-xl">
                 <h2 className="font-brand text-4xl sm:text-6xl leading-[1.02] text-white mb-4">{hero.title}</h2>
                 <div className="flex items-center gap-3 text-[13px] mb-4" style={{ color: '#d2d2d2' }}>
@@ -260,12 +266,20 @@ export default function Home({ movies: initial }) {
 
             </div>
             {heroes.length > 1 && (
-              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                {heroes.map((h, i) => (
-                  <button key={h.id} type="button" aria-label={`Show ${h.title}`} onClick={() => setHi(i)}
-                    className="h-1.5 rounded-full transition-all"
-                    style={{ width: i === hi % heroes.length ? 22 : 6, background: i === hi % heroes.length ? '#fff' : 'rgba(255,255,255,0.35)' }} />
-                ))}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100%-24px)]">
+                <div ref={stripRef} className="hide-scroll relative flex items-center gap-2 overflow-x-auto p-1.5 rounded-[18px]"
+                  style={{ background: 'rgba(28,28,30,0.55)', backdropFilter: 'blur(18px) saturate(180%)', WebkitBackdropFilter: 'blur(18px) saturate(180%)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  {heroes.map((h, i) => {
+                    const on = i === hi % heroes.length;
+                    return (
+                      <button key={h.id} type="button" data-on={on ? '1' : undefined} aria-label={`Show ${h.title}`} aria-current={on} onClick={() => setHi(i)}
+                        className="flex-shrink-0 overflow-hidden rounded-[8px] transition-all duration-300"
+                        style={{ width: 34, height: 50, opacity: on ? 1 : 0.55, transform: on ? 'scale(1.08)' : 'scale(1)', boxShadow: on ? '0 0 0 2px #e50914' : 'none' }}>
+                        <img src={h.poster_url} alt="" loading="lazy" className="w-full h-full object-cover" />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </section>
