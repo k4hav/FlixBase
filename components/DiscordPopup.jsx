@@ -59,9 +59,9 @@ export default function DiscordPopup() {
         <div className="mx-auto mb-4 w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: '#5865F2' }}>
           <MessagesSquare size={28} color="#fff" />
         </div>
-        <h2 className="text-white text-[20px] font-semibold">Join the FlixBase Discord</h2>
+        <h2 className="text-white text-[20px] font-semibold">Join the Useless Project Lab </h2>
         <p className="mt-2 text-[14px] leading-relaxed" style={{ color: '#a1a1a6' }}>
-          Report a broken server, share ideas, or just say hi. We reply faster than your WiFi.
+          Report a broken server, share ideas, or just say hi. I fix bugs the same way Claude made them: with zero knowledge.
         </p>
 
         <a
