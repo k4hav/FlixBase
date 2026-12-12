@@ -67,6 +67,7 @@ const CSS = `
 .vp-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .vp-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; border-radius: 10px; cursor: pointer; color: #c8c8d0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .15s, border-color .15s, color .15s; }
 .vp-btn:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; }
+.vp-adfree { position: absolute; top: -8px; right: 8px; font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: .02em; padding: 3px 6px; border-radius: 999px; color: #04210e; background: #46d369; box-shadow: 0 0 0 2px #0d0d0f; pointer-events: none; }
 .vp-btn:disabled { opacity: .4; cursor: default; }
 .vp-btn[aria-pressed="true"] { color: #f2e2b0; background: rgba(229,9,20,.14); border-color: rgba(229,9,20,.5); }
 .vp-icon { padding: 8px 10px; }
@@ -371,8 +372,9 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, s
       <div className="vp-bar">
         <div className="vp-group" role="group" aria-label="Servers">
           {servers.map((s, i) => (
-            <button key={s.n} type="button" className="vp-btn" aria-pressed={started && i === active} onClick={() => pick(i)}>
+            <button key={s.n} type="button" className="vp-btn" aria-pressed={started && i === active} onClick={() => pick(i)} style={s.adFree ? { position: 'relative' } : undefined}>
               {s.name}
+              {s.adFree && <span className="vp-adfree">Ad-free</span>}
             </button>
           ))}
         </div>
