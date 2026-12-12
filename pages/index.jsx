@@ -37,7 +37,7 @@ function NoticeBoard({ onAdd }) {
           <p className="text-[11px] leading-relaxed" style={{ color:'#a3a3a3' }}>
             <span style={{ color:'#e50914' }}>Disclaimer:</span> FlixBase does not own or host any content.
             Everything here is sourced from the internet, the same internet you could have searched yourself,
-            I just skip the pop-ups. FlixBase am not responsible for any third-party content. If you have a copyright concern, please{' '}
+            I just skip the pop-ups. FlixBase is not responsible for any third-party content. If you have a copyright concern, please{' '}
             <Link href="/contact">
               <span className="underline cursor-pointer"
                 style={{ color:'#e50914' }}
