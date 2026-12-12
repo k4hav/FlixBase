@@ -104,7 +104,7 @@ export default function VideoPlayer(props) {
   return <Player key={String(props.movieId)} {...props} />;
 }
 
-function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, seasons = null, jump = null, onSelect = null }) {
+function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, seasons = null, jump = null, onSelect = null, onStart = null }) {
   const servers = useMemo(() => getServers(isSeries, { imdbId, tmdbId }), [isSeries, imdbId, tmdbId]);
   const allServers = useMemo(() => getServers(isSeries), [isSeries]);
   const hasLang = useMemo(() => templateSupports(servers, 'lang'), [servers]);
@@ -259,6 +259,8 @@ function Player({ movieId, title, posterUrl, imdbId, tmdbId, isSeries = false, s
 
   // report the current episode to the page
   useEffect(() => { if (isSeries && onSelect) onSelect(season, episode); }, [season, episode]);
+  // tell the page once the viewer actually starts watching (feeds "Continue watching")
+  useEffect(() => { if (phase !== 'idle' && onStart) onStart(isSeries ? { season, episode } : null); }, [phase === 'idle', season, episode]);
 
   // episode changed: reconnect on the same server
   useEffect(() => {

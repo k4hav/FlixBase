@@ -6,6 +6,8 @@ import { getMovies, getMovieById } from '../../lib/supabase';
 import CinematicBackground from '../../components/CinematicBackground';
 import VideoPlayer from '../../components/VideoPlayer';
 import EpisodeList from '../../components/EpisodeList';
+import ShareButton from '../../components/ShareButton';
+import { recordRecent } from '../../lib/recent';
 import MovieCard from '../../components/MovieCard';
 import { SITE, clip, titleJsonLd, movieUrl, movieSlug, idFromSlug } from '../../lib/seo';
 import { isEmbedConfigured, isSeriesType, needsTmdbId, resolveImdbId, resolveTmdbId } from '../../lib/embed';
@@ -256,6 +258,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
             seasons={isSeries && seasons.length ? seasons.map(x => x.episodes) : null}
             jump={jump}
             onSelect={(s, e) => setCur({ season:s, episode:e })}
+            onStart={(ep) => recordRecent(movie, ep)}
           />
         </motion.div>
       )}
@@ -270,6 +273,7 @@ export default function MovieDetail({ movie, imdbId, tmdbId, related = [] }) {
         letterSpacing:'-0.01em', fontWeight:800, color:'#fff' }}>
           {movie.title}
           </h1>
+          <div className="mb-4"><ShareButton title={movie.title} url={`${SITE}${movieUrl(movie)}`} /></div>
 
           {movie.rating && (
             <div className="flex items-center gap-3 mb-4">
